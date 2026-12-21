@@ -13,3 +13,6 @@ Desktop.ini
 _tmp*
 _test.html
 backup_*/
+
+# release artifacts (uploaded as GitHub Release assets, not committed)
+release/

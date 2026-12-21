@@ -37,7 +37,6 @@
 **Зерно, глитч, виньетка — атмосферные эффекты:**
 
 ![effects](demos/demo-effects.gif)
-
 ## Установка
 
 1. Установите [Lively Wallpaper](https://rocksdanister.github.io/lively/).

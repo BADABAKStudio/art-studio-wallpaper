@@ -1,0 +1,713 @@
+{
+  "labelVideo": {
+    "type": "label",
+    "text": "📺 Видео"
+  },
+  "videoSelect": {
+    "type": "folderDropdown",
+    "value": "demo1.mp4",
+    "text": "Video / Видео",
+    "filter": "*.mp4|*.webm|*.mov|*.avi|*.gif|*.png|*.jpg|*.jpeg",
+    "folder": "videos"
+  },
+  "playbackSpeed": {
+    "max": 200,
+    "min": 10,
+    "tick": 191,
+    "text": "Playback Speed / Скорость воспроизведения",
+    "type": "slider",
+    "value": 100
+  },
+  "videoSkip": {
+    "max": 5,
+    "min": 0,
+    "tick": 6,
+    "text": "Video Frame Skip / Пропуск кадров видео",
+    "type": "slider",
+    "value": 0
+  },
+  "autoSwitch": {
+    "type": "checkbox",
+    "value": false,
+    "text": "Auto Switch / Автосмена видео"
+  },
+  "autoSwitchInterval": {
+    "max": 300,
+    "min": 5,
+    "tick": 296,
+    "text": "Switch Interval (sec) / Интервал (сек)",
+    "type": "slider",
+    "value": 30
+  },
+  "randomOrder": {
+    "type": "checkbox",
+    "value": false,
+    "text": "Random Order / Случайный порядок"
+  },
+  "labelChars": {
+    "type": "label",
+    "text": "🔤 Символы"
+  },
+  "fontSize": {
+    "max": 24,
+    "min": 5,
+    "tick": 20,
+    "text": "Font Size / Размер символов",
+    "type": "slider",
+    "value": 18
+  },
+  "charset": {
+    "type": "dropdown",
+    "value": 0,
+    "text": "Character Set / Набор символов",
+    "items": [
+      "Classic / Классика",
+      "Pixels / Пиксели",
+      "Binary / Бинарный",
+      "Blocks / Блоки",
+      "Geometric / Геометрия",
+      "Diamonds / Ромбы и звёзды",
+      "Arrows / Стрелки",
+      "Greek / Греческий",
+      "Cyrillic / Кириллица",
+      "Runes / Руны",
+      "Elvish / Эльфийские",
+      "Math / Математика",
+      "Mystic / Мистика",
+      "Chess / Шахматы",
+      "Music / Ноты",
+      "Tarot / Карты",
+      "Japanese / Катакана",
+      "Kanji / Кандзи",
+      "Chinese / Китайский",
+      "Hangul / Хангыли",
+      "Devanagari / Деванагари",
+      "Arabic / Арабский",
+      "Braille / Брайль",
+      "Box Drawing / Рамки",
+      "Fractions / Дроби",
+      "Currency / Валюты",
+      "Zodiac / Зодиак",
+      "Cards / Масти",
+      "Geometry / Геометрия (плотные)",
+      "Arrows Heavy / Плотные стрелки"
+    ]
+  },
+  "customCharset": {
+    "text": "Custom Characters / Свой набор (введите символы)",
+    "type": "textbox",
+    "value": ""
+  },
+  "charSkip": {
+    "max": 5,
+    "min": 0,
+    "tick": 6,
+    "text": "Char Frame Skip / Пропуск кадров символов",
+    "type": "slider",
+    "value": 0
+  },
+  "labelColor": {
+    "type": "label",
+    "text": "🎨 Цвет"
+  },
+  "brightness": {
+    "max": 30,
+    "min": -30,
+    "tick": 61,
+    "text": "Brightness / Яркость",
+    "type": "slider",
+    "value": 8
+  },
+  "contrast": {
+    "max": 200,
+    "min": 50,
+    "tick": 151,
+    "text": "Contrast / Контраст",
+    "type": "slider",
+    "value": 112
+  },
+  "saturation": {
+    "max": 250,
+    "min": 50,
+    "tick": 201,
+    "text": "Saturation / Насыщенность",
+    "type": "slider",
+    "value": 125
+  },
+  "whiteLift": {
+    "max": 100,
+    "min": 0,
+    "tick": 101,
+    "text": "White Lift / Подсветка светлого",
+    "type": "slider",
+    "value": 70
+  },
+  "invert": {
+    "type": "checkbox",
+    "value": false,
+    "text": "Inversion / Инверсия"
+  },
+  "hueShift": {
+    "type": "checkbox",
+    "value": false,
+    "text": "Hue Shift / Сдвиг оттенка"
+  },
+  "hueSpeed": {
+    "max": 100,
+    "min": 1,
+    "tick": 100,
+    "text": "Hue Speed / Скорость оттенка",
+    "type": "slider",
+    "value": 30
+  },
+  "labelGlow": {
+    "type": "label",
+    "text": "✨ Свечение"
+  },
+  "glow": {
+    "max": 100,
+    "min": 0,
+    "tick": 101,
+    "text": "Glow / Свечение",
+    "type": "slider",
+    "value": 50
+  },
+  "blur": {
+    "max": 15,
+    "min": 0,
+    "tick": 16,
+    "text": "Blur / Размытие",
+    "type": "slider",
+    "value": 0
+  },
+  "edgeGlow": {
+    "max": 100,
+    "min": 0,
+    "tick": 101,
+    "text": "Edge Glow Threshold / Порог свечения",
+    "type": "slider",
+    "value": 0
+  },
+  "edgeGlowIntensity": {
+    "max": 100,
+    "min": 0,
+    "tick": 101,
+    "text": "Edge Glow Intensity / Интенсивность свечения",
+    "type": "slider",
+    "value": 0
+  },
+  "audioGlow": {
+    "type": "checkbox",
+    "value": false,
+    "text": "Glow to Bass / Свечение от баса"
+  },
+  "audioGlowSens": {
+    "max": 100,
+    "min": 1,
+    "tick": 100,
+    "text": "Glow Sensitivity / Чувствительность свечения",
+    "type": "slider",
+    "value": 50
+  },
+  "labelMotion": {
+    "type": "label",
+    "text": "🌊 Движение"
+  },
+  "parallax": {
+    "max": 100,
+    "min": 0,
+    "tick": 101,
+    "text": "Strength / Сила",
+    "type": "slider",
+    "value": 45
+  },
+  "layers": {
+    "max": 16,
+    "min": 1,
+    "tick": 16,
+    "text": "Depth Layers / Слои глубины",
+    "type": "slider",
+    "value": 4
+  },
+  "persp": {
+    "max": 100,
+    "min": 0,
+    "tick": 101,
+    "text": "Perspective / Перспектива",
+    "type": "slider",
+    "value": 50
+  },
+  "waveAmp": {
+    "max": 100,
+    "min": 0,
+    "tick": 101,
+    "text": "Wave Amplitude / Амплитуда волны",
+    "type": "slider",
+    "value": 0
+  },
+  "waveFreq": {
+    "max": 100,
+    "min": 1,
+    "tick": 100,
+    "text": "Wave Frequency / Частота волны",
+    "type": "slider",
+    "value": 30
+  },
+  "breathe": {
+    "type": "checkbox",
+    "value": false,
+    "text": "Breathing Scale / Дыхание масштаба"
+  },
+  "breatheSpeed": {
+    "max": 100,
+    "min": 1,
+    "tick": 100,
+    "text": "Breath Speed / Скорость дыхания",
+    "type": "slider",
+    "value": 50
+  },
+  "labelCursor": {
+    "type": "label",
+    "text": "🖱 Курсор"
+  },
+  "cursorRadius": {
+    "max": 20,
+    "min": 1,
+    "tick": 20,
+    "text": "Radius / Радиус",
+    "type": "slider",
+    "value": 5
+  },
+  "cursorLift": {
+    "max": 100,
+    "min": 0,
+    "tick": 101,
+    "text": "Lift Strength / Сила поднятия",
+    "type": "slider",
+    "value": 50
+  },
+  "cursorSmooth": {
+    "max": 300,
+    "min": 0,
+    "tick": 301,
+    "text": "Smoothness / Плавность",
+    "type": "slider",
+    "value": 50
+  },
+  "trail": {
+    "type": "checkbox",
+    "value": false,
+    "text": "Cursor Trail / Хвост курсора"
+  },
+  "trailIntensity": {
+    "max": 100,
+    "min": 1,
+    "tick": 100,
+    "text": "Trail Intensity / Интенсивность хвоста",
+    "type": "slider",
+    "value": 50
+  },
+  "motion": {
+    "max": 100,
+    "min": 0,
+    "tick": 101,
+    "text": "Motion Blur / Размытие в движении",
+    "type": "slider",
+    "value": 0
+  },
+  "glowMotion": {
+    "max": 100,
+    "min": 0,
+    "tick": 101,
+    "text": "Glow Motion / Размытие свечения",
+    "type": "slider",
+    "value": 0
+  },
+  "labelParticles": {
+    "type": "label",
+    "text": "✨ Частицы"
+  },
+  "particles": {
+    "type": "checkbox",
+    "value": false,
+    "text": "Enable Particles / Включить частицы"
+  },
+  "particleStyle": {
+    "type": "dropdown",
+    "value": 0,
+    "text": "Style / Стиль",
+    "items": [
+      "Dust / Пыль",
+      "Snow / Снег",
+      "Ash / Пепел",
+      "Rain / Капли",
+      "Stars / Звёзды",
+      "Sparks / Искры",
+      "Electric / Электрозаряды",
+      "Meteors / Метеориты",
+      "Bubbles / Пузыри",
+      "Petals / Лепестки"
+    ]
+  },
+  "particleCount": {
+    "type": "slider",
+    "min": 0,
+    "max": 500,
+    "tick": 500,
+    "value": 50,
+    "text": "Count / Количество"
+  },
+  "particleSize": {
+    "type": "slider",
+    "min": 1,
+    "max": 100,
+    "tick": 100,
+    "value": 50,
+    "text": "Size / Размер"
+  },
+  "particleDir": {
+    "type": "dropdown",
+    "value": 0,
+    "text": "Direction / Направление",
+    "items": [
+      "Up / Вверх",
+      "Down / Вниз",
+      "Left / Влево",
+      "Right / Вправо",
+      "Random / Случайно"
+    ]
+  },
+  "particleSpeed": {
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "tick": 100,
+    "value": 30,
+    "text": "Speed / Скорость"
+  },
+  "particleChaos": {
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "tick": 100,
+    "value": 50,
+    "text": "Chaos / Хаотичность"
+  },
+  "particleAudio": {
+    "type": "checkbox",
+    "value": false,
+    "text": "Audio Reaction / Реакция на звук"
+  },
+  "particleAudioStrength": {
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "tick": 100,
+    "value": 50,
+    "text": "Audio Strength / Сила реакции"
+  },
+  "particleSmooth": {
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "tick": 100,
+    "value": 50,
+    "text": "Audio Smooth / Плавность"
+  },
+  "particleParallax": {
+    "type": "checkbox",
+    "value": true,
+    "text": "Parallax / Параллакс"
+  },
+  "particleTrail": {
+    "type": "checkbox",
+    "value": false,
+    "text": "Trail / Шлейф"
+  },
+  "particleTrailLength": {
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "tick": 100,
+    "value": 50,
+    "text": "Trail Length / Длина шлейфа"
+  },
+  "particleTrailWidth": {
+    "type": "slider",
+    "min": 1,
+    "max": 20,
+    "tick": 20,
+    "value": 5,
+    "text": "Trail Width / Толщина шлейфа"
+  },
+  "particleTrailOpacity": {
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "tick": 100,
+    "value": 50,
+    "text": "Trail Opacity / Прозрачность шлейфа"
+  },
+  "labelAudio": {
+    "type": "label",
+    "text": "🔊 Звук"
+  },
+  "audioSize": {
+    "type": "checkbox",
+    "value": false,
+    "text": "Size to Sound / Размер от звука"
+  },
+  "audioSizeSens": {
+    "max": 100,
+    "min": 1,
+    "tick": 100,
+    "text": "Size Sensitivity / Чувствительность размера",
+    "type": "slider",
+    "value": 50
+  },
+  "spectrumSize": {
+    "type": "checkbox",
+    "value": false,
+    "text": "Size from Spectrum / Размер от спектра"
+  },
+  "spectrumSizeSens": {
+    "max": 100,
+    "min": 1,
+    "tick": 100,
+    "text": "Spectrum Size Sensitivity / Чувствительность спектра",
+    "type": "slider",
+    "value": 50
+  },
+  "spectrumBar": {
+    "type": "checkbox",
+    "value": false,
+    "text": "Spectrum Bar / Спектр-полоса"
+  },
+  "spectrumIntensity": {
+    "max": 100,
+    "min": 1,
+    "tick": 100,
+    "text": "Spectrum Intensity / Интенсивность спектра",
+    "type": "slider",
+    "value": 50
+  },
+  "cameraShake": {
+    "type": "checkbox",
+    "value": false,
+    "text": "Camera Shake / Тряска камеры"
+  },
+  "cameraShakeSens": {
+    "max": 100,
+    "min": 1,
+    "tick": 100,
+    "text": "Shake Sensitivity / Чувствительность тряски",
+    "type": "slider",
+    "value": 50
+  },
+  "cameraShakeScale": {
+    "max": 100,
+    "min": 1,
+    "tick": 100,
+    "text": "Shake Scale / Масштаб тряски",
+    "type": "slider",
+    "value": 50
+  },
+  "cameraShakeSmooth": {
+    "max": 100,
+    "min": 1,
+    "tick": 100,
+    "text": "Shake Smoothness / Плавность тряски",
+    "type": "slider",
+    "value": 50
+  },
+  "labelEffects": {
+    "type": "label",
+    "text": "🎬 Эффекты"
+  },
+  "vignette": {
+    "max": 100,
+    "min": 0,
+    "tick": 101,
+    "text": "Vignette / Виньетка",
+    "type": "slider",
+    "value": 0
+  },
+  "grain": {
+    "max": 100,
+    "min": 0,
+    "tick": 101,
+    "text": "Grain / Зерно",
+    "type": "slider",
+    "value": 0
+  },
+  "grainSize": {
+    "max": 100,
+    "min": 1,
+    "tick": 100,
+    "text": "Grain Size / Размер зерна",
+    "type": "slider",
+    "value": 20
+  },
+  "scanlines": {
+    "type": "checkbox",
+    "value": false,
+    "text": "Scanlines / Сканлайны"
+  },
+  "scanlineIntensity": {
+    "max": 100,
+    "min": 0,
+    "tick": 101,
+    "text": "Scanline Intensity / Интенсивность сканлайнов",
+    "type": "slider",
+    "value": 30
+  },
+  "glitchIntensity": {
+    "max": 100,
+    "min": 0,
+    "tick": 101,
+    "text": "Glitch Intensity / Сила глитча",
+    "type": "slider",
+    "value": 0
+  },
+  "glitchFreq": {
+    "max": 100,
+    "min": 1,
+    "tick": 100,
+    "text": "Glitch Frequency / Частота глитча",
+    "type": "slider",
+    "value": 30
+  },
+  "glitchSlice": {
+    "max": 100,
+    "min": 0,
+    "tick": 101,
+    "text": "Glitch Slice / Смещение глитча",
+    "type": "slider",
+    "value": 50
+  },
+  "glitchColor": {
+    "type": "checkbox",
+    "value": true,
+    "text": "Glitch RGB Split / Цветовой глитч"
+  },
+  "labelSystem": {
+    "type": "label",
+    "text": "⚙ Система"
+  },
+  "showFps": {
+    "type": "checkbox",
+    "value": false,
+    "text": "Show FPS / Показывать FPS"
+  },
+  "pauseOnFullscreen": {
+    "type": "checkbox",
+    "value": true,
+    "text": "Pause on Fullscreen / Пауза в полноэкранном режиме"
+  },
+  "batterySaver": {
+    "type": "checkbox",
+    "value": false,
+    "text": "Battery Saver / Экономия батареи"
+  },
+  "autostart": {
+    "type": "checkbox",
+    "value": false,
+    "text": "Autostart / Автозапуск обоев при старте ОС (инструкция)"
+  },
+  "labelVhs": {
+    "text": "=== VHS-эффект ===",
+    "type": "label"
+  },
+  "vhsStyle": {
+    "text": "VHS Style / Стиль VHS (0=выкл, 1=Classic, 2=Rewind, 3=Chroma, 4=Tracking)",
+    "type": "slider",
+    "min": 0,
+    "max": 4,
+    "tick": 5,
+    "value": 0
+  },
+  "vhsIntensity": {
+    "text": "VHS Intensity / Сила VHS",
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "tick": 101,
+    "value": 50
+  },
+  "vhsNoise": {
+    "text": "VHS Noise / Шум VHS",
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "tick": 101,
+    "value": 30
+  },
+  "vhsTracking": {
+    "text": "VHS Tracking / Полосы трекинга",
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "tick": 101,
+    "value": 40
+  },
+  "vhsChroma": {
+    "text": "VHS Chroma / Цветовая аберрация",
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "tick": 101,
+    "value": 40
+  },
+  "labelCrt": {
+    "text": "=== CRT-оптика ===",
+    "type": "label"
+  },
+  "crtCurve": {
+    "text": "CRT Curve / Выпуклость (-100 вогнутость, 0 выкл, +100 выпуклость)",
+    "type": "slider",
+    "min": -100,
+    "max": 100,
+    "tick": 201,
+    "value": 0
+  },
+  "crtZoom": {
+    "text": "CRT Zoom / Компенсация обрезки (увеличение)",
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "tick": 101,
+    "value": 0
+  },
+  "mirrorH": {
+    "type": "checkbox",
+    "value": false,
+    "text": "Mirror Horizontal / Зеркало по горизонтали"
+  },
+  "mirrorV": {
+    "type": "checkbox",
+    "value": false,
+    "text": "Mirror Vertical / Зеркало по вертикали"
+  },
+  "fpsLimit": {
+    "max": 60,
+    "min": 0,
+    "tick": 61,
+    "text": "FPS Limit (0 = max) / Лимит FPS",
+    "type": "slider",
+    "value": 0
+  },
+  "labelData": {
+    "type": "label",
+    "text": "💾 Данные"
+  },
+  "btnExport": {
+    "text": "Export Settings / Экспорт настроек",
+    "type": "button",
+    "value": "Export"
+  },
+  "importBox": {
+    "text": "Import Settings (JSON) / Импорт настроек",
+    "type": "textbox",
+    "value": ""
+  }
+}

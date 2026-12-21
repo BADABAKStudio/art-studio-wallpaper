@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>ASCII Art Wallpaper</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000;overflow:hidden;font-family:'Segoe UI',sans-serif}
+canvas{display:block}
+
+/* Слои */
+#wrap{position:relative;width:100vw;height:100vh}
+#wrap canvas{position:absolute;top:0;left:0}
+
+/* Glow-слой (CSS blur = GPU) */
+#glow{filter:blur(5px) brightness(1.5) saturate(1.3);opacity:.55;mix-blend-mode:screen;pointer-events:none}
+
+.btn{
+  flex:1;min-width:70px;padding:8px 12px;border-radius:8px;
+  border:1px solid #2a4a3a;background:#1a2a25;color:#fff;
+  cursor:pointer;font-size:12px;transition:all .15s;
+}
+.btn:hover{background:#2a4a3a}
+.btn.primary{background:#2a5a4a;border-color:#4a9}
+.btn.primary:hover{background:#3a6a5a}
+
+/* Виньетка */
+#vignette{position:fixed;inset:0;pointer-events:none;z-index:10;opacity:0;
+  background:radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,0.85) 100%)}
+
+/* Сканлайны / CRT */
+#scanlines{position:fixed;inset:0;pointer-events:none;z-index:11;opacity:0;
+  background:repeating-linear-gradient(0deg,transparent 0px,transparent 2px,rgba(0,0,0,0.45) 2px,rgba(0,0,0,0.45) 4px)}
+
+/* Зерно */
+#grain{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:12;opacity:0;mix-blend-mode:overlay}
+
+/* Плейсхолдер */
+#placeholder{
+  position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;background:#0a0a0e;color:#666;
+}
+#placeholder.hidden{display:none}
+#placeholder .big{font-size:52px;margin-bottom:16px}
+#placeholder h1{color:#ccc;font-size:20px;margin:0 0 8px;font-weight:500}
+#placeholder p{font-size:13px;margin:0 0 20px}
+
+/* FPS */
+#fps{position:fixed;bottom:10px;left:12px;color:#fff;font:11px monospace;opacity:.45;z-index:10;pointer-events:none}
+#fps.off{display:none}
+
+input[type=file]{display:none}
+</style>
+</head>
+<body>
+
+<div id="wrap">
+  <canvas id="main"></canvas>
+  <canvas id="glow"></canvas>
+</div>
+
+<div id="vignette"></div>
+<div id="scanlines"></div>
+<canvas id="grain" width="256" height="256"></canvas>
+
+<!-- Плейсхолдер -->
+<div id="placeholder">
+  <div class="big">🎬</div>
+  <h1>ASCII Art Wallpaper</h1>
+  <p>ПКМ по обоям в Lively → «Настроить»</p>
+  <button class="btn primary" style="flex:none;padding:10px 24px;font-size:14px" onclick="document.getElementById('fileInput').click()">📁 Выбрать файл</button>
+</div>
+
+<input type="file" id="fileInput" accept="video/*,image/*">
+<div id="fps"></div>
+
+  <script src="webgl_ascii.js"></script>
+<script>
+// ============================================================
+//  ASCII Art Wallpaper — FINAL
+//  Архитектура: drawImage спрайтов, без getImageData на полном canvas
+// ============================================================
+
+const RAMPS = [
+  // 0 — Classic: тонкий -> плотный
+  " .'`^\",:;Il!i><~+_-?][}{1)(|\\/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$",
+  // 1 — Pixels
+  " ▁▂▃▄▅▆▇█",
+  // 2 — Binary
+  " 01",
+  // 3 — Blocks / штриховки
+  " ░▒▓█",
+  // 4 — Geometric: точки -> круги
+  " ·∙•◦○◔◕●",
+  // 5 — Diamonds & Stars
+  " ·◇◆❖✦✧★☆✪✫✬✭✮✯✰",
+  // 6 — Arrows
+  " ·←↑→↓↔↕↖↗↘↙↚↛↜↝↞↟↠↡↢↣↤↥↦↧↨↩↪↫↬↭↮↯",
+  // 7 — Greek
+  " ·αβγδεζηθικλμνξοπρστυφχψωΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ",
+  // 8 — Cyrillic
+  " ·абвгдеёжзийклмнопрстуфхцчшщъыьэюяАБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ",
+  // 9 — Runes (германские)
+  " ·ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ",
+  // 10 — Elvish (руны Толкина)
+  " ·ᚡᚢᚣᚤᚥᚦᚧᚨᚩᚪᚫᚬᚭᚮᚯᚰᚱᚲᚳᚴᚶᚷᚸᚹᚺᚻᚼᚽᚾᚿᛀᛁᛂᛃᛄᛅᛆᛇᛈᛉᛊᛋᛌᛍᛎᛏᛐᛑᛒᛓᛔᛕᛖᛗᛘᛙᛚᛛᛜᛝᛞᛟ",
+  // 11 — Math / математика
+  " ·±×÷∫∑∏√∆∇∞≈≠≤≥∝∠∴∵⊕⊗⊙⊥∥",
+  // 12 — Mystic / мистические глифы
+  " ·✦✧✩✪✫✬✭✮✯✰✱✲✳✴✵✶✷✸✹✺✻✼✽✾✿❀❁❂❃",
+  // 13 — Chess / шахматы
+  " ·♟♜♞♝♛♚♔♕♗♘♖♙",
+  // 14 — Music / ноты
+  " ·♩♪♫♬♭♮♯",
+  // 15 — Tarot / карты
+  " ·♠♣♥♦♤♧♡♢",
+  // 16 — Japanese / катакана
+  " ·ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ",
+  // 17 — Kanji / кандзи
+  " ·一二三四五六七八九十百千万人大小中天王口田日月明朋晶森鑫",
+  // 18 — Chinese / иероглифы
+  " ·王口田日月明朋晶森鑫女子好妙妍妮",
+  // 19 — Hangul / хангыли
+  " ·ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎㄲㄸㅃㅆㅉ",
+  // 20 — Devanagari / деванагари
+  " ·अआइईउऊऋएऐओऔकखगघङचछजझञटठडढणतथदधनपफबभमयरलवशषसह",
+  // 21 — Arabic / арабский
+  " ·ابتثجحخدذرزسشصضطظعغفقكلمنهوىي",
+  // 22 — Braille / шрифт Брайля
+  " ·⠂⠃⠄⠅⠆⠇⠈⠉⠊⠋⠌⠍⠎⠏⠐⠑⠒⠓⠔⠕⠖⠗⠘⠙⠚⠛⠜⠝⠞⠟",
+  // 23 — Box Drawing / рамки
+  " ·╌╍┄┅┈┉╌╍══║╒╓╔╕╖╗╘╙╚╛╜╝╞╟╠╡╢╣╤╥╦╧╨╩╪╫╬",
+  // 24 — Fractions / дроби и математика
+  " ·¼½¾⅓⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞",
+  // 25 — Currency / валюты
+  " ·¢£¤¥֏؋৲৳৻૱௹฿៛₠₡₢₣₤₥₦₧₨₩₪₫€₭₮₯₰₱₲₳₴₵₶₷₸₹₺₻₼₽₾₿",
+  // 26 — Zodiac / зодиак
+  " ·♈♉♊♋♌♍♎♏♐♑♒♓",
+  // 27 — Cards / масти (дополнение)
+  " ♤♧♡♢",
+  // 28 — Geometry / геометрия (плотные)
+  " ◆●■▲▼★☆",
+  // 29 — Arrows Heavy / плотные стрелки
+  " ➜➝➞➟➠➡➢➣➤➥➦➧➨➩➪➫➬➭➮➯➱➲➳➴➵➶➷➸➹➺➻➼➽➾"
+];
+let RAMP = RAMPS[0];
+
+// === НАСТРОЙКИ ===
+const DEFAULTS = {
+  fontSize:18, brightness:8, contrast:112, saturation:125,
+  whiteLift:70, glow:50, blur:0, motion:0, glowMotion:0,
+  parallax:45, layers:4, persp:50, showFps:false,
+  cursorRadius:5, cursorLift:0, cursorSmooth:50,
+  vignette:0, scanlines:false, scanlineIntensity:30, grain:0, grainSize:50,
+  waveAmp:0, waveFreq:30,
+  edgeGlow:0, edgeGlowIntensity:0,
+  breathe:false, breatheSpeed:50,
+  particles:false, particleStyle:0, particleCount:50,
+  particleDir:0, particleSpeed:30, particleAudio:false, particleAudioStrength:50,
+  particleSmooth:50, particleParallax:true, particleSize:50, particleChaos:50,
+  particleTrail:false, particleTrailLength:50, particleTrailWidth:5, particleTrailOpacity:50,
+  invert:false, charset:0, customCharset:'',
+  hueShift:false, hueSpeed:30,
+  audioGlow:false, audioGlowSens:50,
+  audioSize:false, audioSizeSens:50,
+  cameraShake:false, cameraShakeSens:50, cameraShakeScale:50, cameraShakeSmooth:50,
+  autoSwitch:false, autoSwitchInterval:30,
+  pauseOnFullscreen:true, playbackSpeed:100,
+  mirrorH:false, mirrorV:false,
+  randomOrder:false, batterySaver:false, autostart:false,
+  trail:false, trailIntensity:50,
+  spectrumBar:false, spectrumIntensity:50,
+  spectrumSize:false, spectrumSizeSens:50,
+  glitchIntensity:0, glitchFreq:30, glitchSlice:50, glitchColor:true,
+  videoSkip:0, charSkip:0, fpsLimit:0,
+  vhsStyle:0, vhsIntensity:50, vhsNoise:30, vhsTracking:40, vhsChroma:40,
+  crtCurve:0, crtZoom:0
+};
+// --- Привязка настроек к инстансу Lively (папка .rsz) ---
+function instanceId(){
+  try{
+    const p = decodeURIComponent(location.pathname || '').replace(/\\/g,'/');
+    const seg = p.split('/').filter(Boolean);
+    if (seg.length >= 2) return seg[seg.length-2].replace(/[^a-zA-Z0-9._-]/g,'_');
+    return 'global';
+  }catch(e){ return 'global'; }
+}
+const LS_KEY = 'asciiwp:' + instanceId();
+const LS_LEGACY = 'asciiwp';
+// Какие ключи реально были сохранены (не дефолты) — их нельзя затирать при старте
+let savedKeys = new Set();
+function load(){
+  try{
+    const raw = localStorage.getItem(LS_KEY) || localStorage.getItem(LS_LEGACY);
+    const parsed = raw ? JSON.parse(raw) : {};
+    // Защищаем только реально изменённые пользователем значения (не дефолты)
+    savedKeys = new Set(Object.keys(parsed).filter(k => k in DEFAULTS && parsed[k] !== DEFAULTS[k]));
+    return {...DEFAULTS, ...parsed};
+  }catch(e){ savedKeys = new Set(); return {...DEFAULTS}; }
+}
+let _saveTimer = 0;
+function save(){
+  try{
+    const data = JSON.stringify(S);
+    localStorage.setItem(LS_KEY, data);
+    localStorage.setItem(LS_LEGACY, data); // дубль для совместимости/миграции
+    savedKeys = new Set(Object.keys(S).filter(k => k in DEFAULTS && S[k] !== DEFAULTS[k]));
+  }catch(e){}
+}
+function saveDebounced(){
+  clearTimeout(_saveTimer);
+  _saveTimer = setTimeout(save, 150);
+}
+// Жёсткий flush при уходе страницы — настройки не должны теряться
+addEventListener('pagehide', save);
+addEventListener('beforeunload', save);
+
+let S = load();
+
+// === DOM ===
+const $ = id => document.getElementById(id);
+const main = $('main'), glow = $('glow');
+const mctx = main.getContext('2d', { alpha:false });
+const gctx = glow.getContext('2d', { alpha:false });
+const fpsEl = $('fps');
+const vignetteEl = $('vignette'), scanlinesEl = $('scanlines'), grainEl = $('grain');
+const grainCtx = grainEl.getContext('2d');
+const placeholder = $('placeholder');
+
+// === ВИДЕО / ИЗОБРАЖЕНИЕ ===
+const video = document.createElement('video');
+video.loop = true; video.muted = true; video.autoplay = true; video.playsInline = true;
+let isImage = false, img = null;
+
+// === СОСТОЯНИЕ ===
+let cellW, cellH, cols, rows;
+let mx=.5, my=.5, tmx=.5, tmy=.5;
+let offCanvas, offCtx, frameImgData = null;
+let PERSP = 0; // перспектива, нужна и частицам за пределами JS-ветки
+let paused = false, needRebuild = true;
+
+// Спрайты: Map<индекс, canvas>
+const sprites = new Map();
+// Маски для WASM: (sb << 8 | idx) → { data: Uint8Array, w, h }
+const charMasks = new Map();
+// LUT для WASM
+const LUT_BITS = 5, LUT_N = 1 << LUT_BITS;
+const colorLUT = new Uint8Array(LUT_N * LUT_N * LUT_N * 4);
+let lutDirty = true;
+function buildLUT() {
+  const con = S.contrast/100, bri = S.brightness, sat = S.saturation/100, wl = S.whiteLift/100;
+  let idx = 0;
+  const step = 255 / (LUT_N - 1);
+  for (let ri = 0; ri < LUT_N; ri++) {
+    for (let gi = 0; gi < LUT_N; gi++) {
+      for (let bi = 0; bi < LUT_N; bi++) {
+        let r = ri * step, g = gi * step, b = bi * step;
+        r = Math.max(0,Math.min(255,(r-128)*con+128+bri));
+        g = Math.max(0,Math.min(255,(g-128)*con+128+bri));
+        b = Math.max(0,Math.min(255,(b-128)*con+128+bri));
+        const gr = r*.299+g*.587+b*.114;
+        r = Math.max(0,Math.min(255,gr+(r-gr)*sat));
+        g = Math.max(0,Math.min(255,gr+(g-gr)*sat));
+        b = Math.max(0,Math.min(255,gr+(b-gr)*sat));
+        const lum = (r+g+b)/3;
+        const lift = Math.pow(Math.max(0,(lum-80)/175),1.5)*wl*2;
+        r = Math.min(255, r+lift*(255-r)*.6);
+        g = Math.min(255, g+lift*(255-g)*.6);
+        b = Math.min(255, b+lift*(255-b)*.6);
+        colorLUT[idx++] = r; colorLUT[idx++] = g; colorLUT[idx++] = b;
+        colorLUT[idx++] = (r*.299+g*.587+b*.114);
+      }
+    }
+  }
+  lutDirty = false;
+}
+
+const SCALE_BUCKETS = 8;
+// ============================================================
+//  СПРАЙТЫ + МАСКИ (создаются один раз)
+// ============================================================
+function buildSprites() {
+  sprites.clear();
+  charMasks.clear();
+  const fs = S.fontSize;
+  const t = document.createElement('canvas').getContext('2d');
+  t.font = `bold ${fs}px Consolas,monospace`;
+  const m = t.measureText('M');
+  cellW = Math.max(4, Math.ceil(m.width));
+  cellH = Math.max(5, Math.ceil(fs*1.15));
+
+  for (let sb = 0; sb < SCALE_BUCKETS; sb++) {
+    const scale = 1 + (sb / (SCALE_BUCKETS - 1)) * 0.8;
+    const bfs = fs * scale;
+    const bw = Math.ceil(cellW * scale), bh = Math.ceil(cellH * scale);
+    const c = document.createElement('canvas');
+    c.width = bw; c.height = bh;
+    const x = c.getContext('2d');
+    x.font = `bold ${bfs.toFixed(1)}px Consolas,monospace`;
+    x.textBaseline = 'top';
+    for (let i = 1; i < RAMP.length; i++) {
+      x.fillStyle = '#fff';
+      x.fillText(RAMP[i], 0, 0);
+      // Сохраняем спрайт (для JS-рендера)
+      if (sb === 0) {
+        const sc = document.createElement('canvas');
+        sc.width = cellW; sc.height = cellH;
+        sc.getContext('2d').drawImage(c, 0, 0, cellW, cellH);
+        sprites.set(i, sc);
+      }
+      // Сохраняем маску (для WASM)
+      const img = x.getImageData(0, 0, bw, bh);
+      const mask = new Uint8Array(bw * bh);
+      for (let j = 0; j < bw * bh; j++) mask[j] = img.data[j * 4 + 3];
+      charMasks.set((sb << 8) | i, { data: mask, w: bw, h: bh });
+      x.clearRect(0, 0, bw, bh);
+    }
+  }
+  if (glReady) AsciiGL.buildAtlas(RAMP, cellW, cellH, SCALE_BUCKETS);
+  needRebuild = false;
+}
+
+// ============================================================
+//  RESIZE (без утечек — переиспользуем offscreen)
+// ============================================================
+function resize() {
+  const w = innerWidth, h = innerHeight;
+  main.width = w; main.height = h;
+  glow.width = w; glow.height = h;
+
+  const maxC = Math.floor(w / cellW), maxR = Math.floor(h / cellH);
+  const asp = (video.videoWidth||1920) / (video.videoHeight||1080);
+  cols = Math.min(maxC, Math.floor(maxR * asp * cellH / cellW));
+  rows = Math.floor(cols * cellW / (asp * cellH));
+  if (rows > maxR) { rows = maxR; cols = Math.floor(rows * cellH * asp / cellW); }
+
+  if (!offCanvas) {
+    offCanvas = document.createElement('canvas');
+    offCtx = offCanvas.getContext('2d', { willReadFrequently:true });
+  }
+  offCanvas.width = cols; offCanvas.height = rows;
+  // Переиспользуемый буфер кадра: без new ImageData на каждый кадр
+  if (frameImgData === null || frameImgData.width !== w || frameImgData.height !== h) {
+    frameImgData = mctx.createImageData(w, h);
+  }
+  if (glReady) AsciiGL.resize(w, h, cols, rows);
+  }
+
+// ============================================================
+//  ОБРАБОТКА ЦВЕТА (полная пайплайна из app.py)
+// ============================================================
+function processColor(r, g, b) {
+  const con = S.contrast/100, bri = S.brightness, sat = S.saturation/100, wl = S.whiteLift/100;
+
+  r = Math.max(0,Math.min(255,(r-128)*con+128+bri));
+  g = Math.max(0,Math.min(255,(g-128)*con+128+bri));
+  b = Math.max(0,Math.min(255,(b-128)*con+128+bri));
+
+  const gr = r*.299+g*.587+b*.114;
+  r = Math.max(0,Math.min(255,gr+(r-gr)*sat));
+  g = Math.max(0,Math.min(255,gr+(g-gr)*sat));
+  b = Math.max(0,Math.min(255,gr+(b-gr)*sat));
+
+  // White Lift — усиленная формула
+  const lum = (r+g+b)/3;
+  const lift = Math.pow(Math.max(0,(lum-80)/175),1.5)*wl*2;
+  r = Math.min(255, r+lift*(255-r)*.6);
+  g = Math.min(255, g+lift*(255-g)*.6);
+  b = Math.min(255, b+lift*(255-b)*.6);
+
+  return [r|0, g|0, b|0];
+}
+
+// ============================================================
+//  РЕНДЕР (fillText + группировка по цвету — как в оригинале)
+//  НЕТ getImageData на полном canvas — только на маленьком
+//  НЕТ createElement в цикле
+// ============================================================
+
+// ============================================================
+//  WASM-УСКОРЕНИЕ (Rust → WebAssembly)
+// ============================================================
+let wasm = null, wasmReady = false;
+let wasmSrcPtr = 0, wasmOutPtr = 0, wasmMaskPtr = 0, wasmLutPtr = 0, wasmSpecPtr = 0;
+let wasmSrcSize = 0, wasmOutSize = 0, wasmMaskSize = 0;
+const wasmSpecBuf = new Float32Array(128);
+
+function wasmAlloc(kind, need) {
+  // Перевыделяем буфер только если текущего не хватает.
+  // Старый указатель не осознанно освобождаем — Rust-сторона копирует данные
+  // внутрь себя, наружные буферы одноразовые (маски/LUT/спектр).
+  if (kind === 'src') {
+    if (wasmSrcSize >= need) return;
+    wasmSrcPtr = wasm.alloc(need); wasmSrcSize = need;
+  } else if (kind === 'out') {
+    if (wasmOutSize >= need) return;
+    wasmOutPtr = wasm.alloc(need); wasmOutSize = need;
+  } else if (kind === 'mask') {
+    if (wasmMaskSize >= need) return;
+    wasmMaskPtr = wasm.alloc(need); wasmMaskSize = need;
+  }
+}
+
+async function initWASM() {
+  try {
+    const resp = await fetch('ascii_renderer.wasm');
+    if (!resp.ok) throw new Error('wasm fetch failed: ' + resp.status);
+    const bytes = await resp.arrayBuffer();
+    const { instance } = await WebAssembly.instantiate(bytes, {});
+    wasm = instance.exports;
+    // Стартовые размеры; растут при необходимости через wasmAlloc
+    wasmSrcPtr = wasm.alloc(512 * 512 * 4);   // до 262144 ячеек сетки
+    wasmSrcSize = 512 * 512 * 4;
+    wasmOutPtr = wasm.alloc(1920 * 1080 * 4);
+    wasmOutSize = 1920 * 1080 * 4;
+    wasmMaskPtr = wasm.alloc(4 * 1024 * 1024);
+    wasmMaskSize = 4 * 1024 * 1024;
+    wasmLutPtr = wasm.alloc(32 * 32 * 32 * 4);
+    wasmSpecPtr = wasm.alloc(128 * 4);
+    wasmReady = true;
+    // Сразу заливаем данные — никаких setTimeout-гонок
+    uploadLUTtoWASM();
+    uploadMasksToWASM();
+  } catch(e) {
+    wasmReady = false;
+  }
+}
+initWASM();
+// GPU-рендер: скрытый канвас, символы запекаются в атлас
+let glCanvas = document.createElement('canvas');
+let glReady = (typeof AsciiGL !== 'undefined') ? AsciiGL.init(glCanvas) : false;
+
+// Загрузка LUT в WASM. КРИТИЧНО: сначала копируем байты в линейную память,
+// и только потом зовём upload_lut — иначе Rust читает пустой участок.
+function uploadLUTtoWASM() {
+  if (!wasmReady) return;
+  const view = new Uint8Array(wasm.memory.buffer, wasmLutPtr, colorLUT.length);
+  view.set(colorLUT);
+  wasm.upload_lut(wasmLutPtr, colorLUT.length);
+}
+
+// Загрузка масок в WASM.
+// Формат: для каждой маски [width_u32 LE, height_u32 LE, alpha_bytes...]
+// Порядок: sb=0..SCALE_BUCKETS-1, i=1..RAMP.length-1
+// (Rust ищет маску как sb*(ramp_len-1)+(i-1) — порядок обязан совпадать)
+function uploadMasksToWASM() {
+  if (!wasmReady) return;
+  let total = 0;
+  for (let sb = 0; sb < SCALE_BUCKETS; sb++) {
+    for (let i = 1; i < RAMP.length; i++) {
+      const m = charMasks.get((sb << 8) | i);
+      if (m) total += 8 + m.data.length;
+    }
+  }
+  if (total === 0) return;
+  wasmAlloc('mask', total);
+  const view = new Uint8Array(wasm.memory.buffer, wasmMaskPtr, total);
+  let pos = 0;
+  for (let sb = 0; sb < SCALE_BUCKETS; sb++) {
+    for (let i = 1; i < RAMP.length; i++) {
+      const mask = charMasks.get((sb << 8) | i);
+      if (!mask) continue;
+      const w = mask.w, h = mask.h;
+      view[pos++] = w & 0xFF; view[pos++] = (w >> 8) & 0xFF;
+      view[pos++] = (w >> 16) & 0xFF; view[pos++] = (w >> 24) & 0xFF;
+      view[pos++] = h & 0xFF; view[pos++] = (h >> 8) & 0xFF;
+      view[pos++] = (h >> 16) & 0xFF; view[pos++] = (h >> 24) & 0xFF;
+      view.set(mask.data, pos);
+      pos += mask.data.length;
+    }
+  }
+  wasm.upload_masks(wasmMaskPtr, pos);
+}
+
+// Загрузка аудио-спектра в WASM (128 f32)
+function uploadAudioToWASM() {
+  if (!wasmReady || !audioData) return;
+  for (let i = 0; i < 128; i++) wasmSpecBuf[i] = audioData[i] || 0;
+  const view = new Float32Array(wasm.memory.buffer, wasmSpecPtr, 128);
+  view.set(wasmSpecBuf);
+  wasm.upload_audio(wasmSpecPtr, 128 * 4);
+}
+
+// Предварительно созданные буферы (без утечек)
+let prevCanvas = document.createElement('canvas');
+let prevCtx = prevCanvas.getContext('2d');
+let prevGlow = document.createElement('canvas');
+let prevGlowCtx = prevGlow.getContext('2d');
+
+function render() {
+  if (!offCtx) return;
+  // Пропуск кадров символов: изображение "шагает" (обновляется каждый N-й кадр),
+  // но ВСЕ символы остаются на месте — сетка не прореживается.
+  if (S.charSkip > 0 && (frameCount % (S.charSkip + 1)) !== 0) return;
+  fpsCount++; // считаем только реально отрисованные кадры
+  if (needRebuild) {
+    buildSprites(); resize();
+    if (wasmReady) uploadMasksToWASM();
+  }
+
+  // Сглаживание мыши
+  const dx = (tmx-mx)*.07, dy = (tmy-my)*.07;
+  mx += dx; my += dy;
+  const mouseSpeed = Math.sqrt(dx*dx+dy*dy)*100;
+
+  // Маленький offscreen — getImageData БЫСТРЫЙ (200×100, не 1920×1080!)
+  // Пропуск кадров видео: обновляем пиксели только каждый N-й кадр
+  // GPU сам берёт видео текстурой — readback не нужен (это 7 мс/кадр)
+  if (!glReady) {
+    const vSkip = S.videoSkip || 0;
+    if (!render._vsrc || vSkip === 0 || (frameCount % (vSkip + 1)) === 0) {
+      offCtx.drawImage(isImage ? img : video, 0, 0, cols, rows);
+      render._vsrc = offCtx.getImageData(0, 0, cols, rows).data;
+    }
+  }
+  const src = render._vsrc;
+
+  const W = main.width, H = main.height;
+  PERSP = S.persp/100;
+
+  // Очистка
+  mctx.fillStyle = '#000';
+  mctx.fillRect(0, 0, W, H);
+
+  // Motion blur символов — общий для обоих путей
+  const mb = S.motion/100;
+  if (mb > 0 && mouseSpeed > 0.3 && prevCanvas.width === W) {
+    mctx.globalAlpha = mb * Math.min(0.8, 0.3 + mouseSpeed/15);
+    mctx.drawImage(prevCanvas, 0, 0);
+    mctx.globalAlpha = 1;
+  }
+
+  // === GPU-рендер (WebGL) -> WASM -> JS ===
+  let usedWASM = false;
+  if (glReady) {
+    try {
+      // Пропуск кадров видео: обновляем GPU-текстуру источника только каждый N-й кадр
+      const vSkipG = S.videoSkip || 0;
+      if (!render._vTexInit || vSkipG === 0 || (frameCount % (vSkipG + 1)) === 0) {
+        AsciiGL.uploadVideo(isImage ? img : video);
+        render._vTexInit = true;
+      }
+      // Звук, спектр, дыхание — передаём в шейдер
+      const audioSizeBoost = S.audioSize ? audioBass * (S.audioSizeSens / 50) * 0.3 : 0;
+      const specAmp = S.spectrumSize ? (S.spectrumSizeSens / 50) * 0.35 : 0;
+      const specOn = S.spectrumSize ? 1 : 0;
+      const breatheScale = S.breathe ? 1 + 0.015 * Math.sin(frameCount * 0.02 * (S.breatheSpeed / 50)) : 1;
+      // Спектр передаём всегда (нули, если звука нет) — чтобы настройка не зависела от audioData
+      const specBytes = new Uint8Array(128);
+      if (audioData) {
+        for (let i = 0; i < 128; i++) specBytes[i] = Math.round((audioData[i] || 0) * 255);
+      }
+      S._extra = { audioBoost: audioSizeBoost, specAmp, specOn, breathe: breatheScale, specData: specBytes };
+      AsciiGL.renderFrame(S, { x: mx, y: my }, frameCount);
+      // Копируем GPU-кадр на main, чтобы эффекты работали как раньше
+      mctx.drawImage(glCanvas, 0, 0, W, H);
+      usedWASM = true;
+    } catch(e) { glReady = false; }
+  }
+  if (!usedWASM && wasmReady && wasm) {
+    try {
+      // Буферы растут по мере роста сетки/окна
+      wasmAlloc('src', cols * rows * 4);
+      wasmAlloc('out', W * H * 4);
+      const srcArr = new Uint8Array(wasm.memory.buffer, wasmSrcPtr, cols * rows * 4);
+      srcArr.set(src.subarray(0, cols * rows * 4));
+      // Те же выражения, что в JS-fallback — визуал обязан совпадать
+      const audioSizeBoost = S.audioSize ? audioBass * (S.audioSizeSens / 50) * 0.3 : 0;
+      const specAmp = S.spectrumSize ? (S.spectrumSizeSens / 50) * 0.35 : 0;
+      const specOn = (S.spectrumSize && audioData) ? 1 : 0;
+      if (specOn) uploadAudioToWASM();
+      wasm.set_f32(0, S.fontSize); wasm.set_f32(1, cols); wasm.set_f32(2, rows);
+      wasm.set_f32(3, W); wasm.set_f32(4, H);
+      wasm.set_f32(5, S.parallax); wasm.set_f32(6, S.layers); wasm.set_f32(7, S.persp);
+      wasm.set_f32(8, S.invert ? 1 : 0);
+      wasm.set_f32(9, mx); wasm.set_f32(10, my);
+      wasm.set_f32(11, S.cursorRadius); wasm.set_f32(12, S.cursorLift);
+      wasm.set_f32(13, S.cursorSmooth);
+      wasm.set_f32(14, S.waveAmp); wasm.set_f32(15, frameCount * 0.03); wasm.set_f32(16, S.waveFreq);
+      wasm.set_f32(19, audioSizeBoost);
+      wasm.set_f32(20, specAmp); wasm.set_f32(21, specOn);
+      wasm.set_f32(22, RAMP.length); wasm.set_f32(23, cellW); wasm.set_f32(24, cellH);
+      wasm.set_f32(25, SCALE_BUCKETS);
+      wasm.render_frame(wasmSrcPtr, wasmOutPtr);
+      const outView = new Uint8ClampedArray(wasm.memory.buffer, wasmOutPtr, W * H * 4);
+      frameImgData.data.set(outView);
+      mctx.putImageData(frameImgData, 0, 0);
+      usedWASM = true;
+    } catch(e) { wasmReady = false; }
+  }
+
+  if (!usedWASM) {
+  // JS-рендер (fallback / основной путь)
+
+  const gw = cols*cellW, gh = rows*cellH;
+  const cx = (W-gw)/2, cy = (H-gh)/2;
+  const P = S.parallax, L = Math.max(1, S.layers);
+
+  // Позиция курсора в координатах сетки
+  const mouseGridX = (mx * W - cx) / cellW;
+  const mouseGridY = (my * H - cy) / cellH;
+  const cRadius = S.cursorRadius, cLift = S.cursorLift / 100;
+
+  // Группируем по масштабу + цвету
+  const groups = new Map();
+  const invert = S.invert;
+  const waveTime = frameCount * 0.03 * (S.waveFreq / 50);
+  const waveAmpPx = S.waveAmp / 100;
+  const nowMs = performance.now();
+
+  for (let ry = 0; ry < rows; ry++) {
+    for (let rx = 0; rx < cols; rx++) {
+      const si = (ry*cols+rx)*4;
+      let [r,g,b] = processColor(src[si], src[si+1], src[si+2]);
+      let gray = (r*.299+g*.587+b*.114)/255;
+      if (invert) gray = 1 - gray;
+      const idx = Math.max(1, Math.min(RAMP.length-1, Math.round(Math.pow(gray,.6)*(RAMP.length-1))));
+      if (idx === 0) continue;
+
+      const depth = gray;
+      // Слои глубины: квантуем скорость параллакса на L дискретных уровней
+      const layer = L <= 1 ? 0 : Math.min(L-1, (depth * L)|0);
+      const speed = L <= 1 ? 0.6 : 0.2 + (layer / (L - 1)) * 0.8;
+      const ox = (mx-.5)*P*speed;
+      const oy = (my-.5)*P*speed*0.5;
+
+      // Клик-волны
+
+      // Спектр: размер символов от частот — добавляется к totalBoost ниже
+      const wX = waveAmpPx > 0 ? waveAmpPx * cellW * 2 * Math.sin(waveTime + ry * 0.1) : 0;
+      const wY = waveAmpPx > 0 ? waveAmpPx * cellH * 2 * Math.cos(waveTime * 0.7 + rx * 0.1) : 0;
+
+      // Поднятие символов под курсором — круг в пиксельном пространстве
+      let lift = 0, liftY = 0;
+      if (cLift > 0 && cRadius > 0) {
+        const ddx = (rx - mouseGridX) * cellW;
+        const ddy = (ry - mouseGridY) * cellH;
+        const distPx = Math.sqrt(ddx*ddx + ddy*ddy);
+        const radiusPx = cRadius * ((cellW + cellH) * 0.5);
+        if (distPx < radiusPx) {
+          const t = Math.min(1, distPx / radiusPx);
+          const s = S.cursorSmooth / 100;
+          // Косинусная кривая: нулевой градиент на краю — граница невидима.
+          // s<1 — эффект сконцентрирован в центре (резкий), s>1 — расплывается (мягкий).
+          const falloff = s <= 0.01 ? 1 : 0.5 + 0.5 * Math.cos(Math.PI * Math.pow(t, s));
+          lift = cLift * falloff;
+          liftY = -lift * cRadius * cellH * 0.12;
+        }
+      }
+
+      // Итоговый масштаб: перспектива + поднятие курсором + аудио + спектр
+      const audioSizeBoost = S.audioSize ? audioBass * (S.audioSizeSens / 50) * 0.3 : 0;
+      const specSizeBoost = (S.spectrumSize && audioData) ? (audioData[Math.min(127,(ry/rows*128)|0)] || 0) * (S.spectrumSizeSens / 50) * 0.35 : 0;
+      const totalBoost = (PERSP > 0 ? PERSP * depth * 0.4 : 0) + lift * 0.6 + audioSizeBoost + specSizeBoost;
+      const scaleBucket = Math.min(7, (totalBoost * 8 / 0.8) | 0);
+
+      const px = cx + rx*cellW + ox + wX;
+      const py = cy + ry*cellH + oy + liftY + wY;
+
+      // Яркость по глубине
+      const bright = 0.6 + gray*0.5;
+      const cr = Math.min(255, r*bright)|0, cg = Math.min(255, g*bright)|0, cb = Math.min(255, b*bright)|0;
+
+      // Ключ: масштаб (3 бита) + цвет (16 бит)
+      const key = (scaleBucket << 16) | (((cr>>4)<<12) | ((cg>>4)<<8) | (cb>>4));
+
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push([px|0, py|0, idx]);
+    }
+  }
+
+  // Batch-рендер: fillStyle и font один раз на группу
+  mctx.textBaseline = 'top';
+
+  for (const [key, items] of groups) {
+    const scaleBucket = (key >> 16) & 7;
+    const colorKey = key & 0xFFFF;
+    const r = ((colorKey>>12)&15)*17, g = ((colorKey>>8)&15)*17, b = (colorKey&15)*17;
+    const fs = S.fontSize * (1 + (scaleBucket / 7) * 0.8);
+    mctx.font = `bold ${fs.toFixed(1)}px Consolas,monospace`;
+    mctx.fillStyle = `rgb(${r},${g},${b})`;
+
+    for (const [x, y, idx] of items) {
+      mctx.fillText(RAMP[idx], x, y);
+    }
+  }
+  } // конец JS fallback
+
+  // Размытие + сдвиг оттенка
+  const blurStr = S.blur > 0 ? `blur(${S.blur}px)` : '';
+  const hueStr = S.hueShift ? `hue-rotate(${(frameCount * S.hueSpeed / 200) % 360}deg)` : '';
+  main.style.filter = (blurStr + ' ' + hueStr).trim();
+
+  // Сохраняем кадр для motion blur
+  if (mb > 0) {
+    if (prevCanvas.width !== W || prevCanvas.height !== H) {
+      prevCanvas.width = W; prevCanvas.height = H;
+    }
+    prevCtx.drawImage(main, 0, 0);
+  }
+
+  // Glow — поверх main, mix-blend-mode:screen (bloom + неон + аудио)
+  const blurPx = S.blur;
+  const eg = S.edgeGlow / 100, egi = S.edgeGlowIntensity / 100;
+  const audioGlowBoost = S.audioGlow ? audioBass * (S.audioGlowSens / 50) * 0.4 : 0;
+  const glowOpacity = Math.min(1, S.glow/100 + audioGlowBoost * 0.3);
+  glow.style.opacity = glowOpacity;
+  glow.style.filter = `blur(${5 + blurPx * 1.5}px) brightness(${1 + S.glow/120 + egi * 0.5 + audioGlowBoost}) contrast(${1 + eg * 2}) saturate(1.35)`;
+  // Если свечение выключено — не копируем кадр зря (это 8 МБ за кадр)
+  if (glowOpacity > 0.001 || eg > 0) {
+    gctx.fillStyle = '#000';
+    gctx.fillRect(0, 0, W, H);
+    gctx.drawImage(main, 0, 0);
+
+    // Motion blur свечения — простой шлейф от курсора
+    const gmb = S.glowMotion/100;
+    if (gmb > 0 && mouseSpeed > 0.3 && prevGlow.width === W) {
+      gctx.globalAlpha = gmb * Math.min(0.8, 0.3 + mouseSpeed/15);
+      gctx.drawImage(prevGlow, 0, 0);
+      gctx.globalAlpha = 1;
+    }
+
+    // Сохраняем кадр свечения
+    if (gmb > 0) {
+      if (prevGlow.width !== W || prevGlow.height !== H) {
+        prevGlow.width = W; prevGlow.height = H;
+      }
+      prevGlowCtx.drawImage(glow, 0, 0);
+    }
+  } else {
+    gctx.clearRect(0, 0, W, H);
+  }
+
+  // === Частицы: стили, формы, шлейф ===
+  if (S.particles && S.particleCount > 0) {
+    const target = S.particleCount;
+    if (!render._parts) render._parts = [];
+    const parts = render._parts;
+
+    // Стиль частиц (своё поведение, форма, цвет)
+    const STYLES = [
+      // 0 Пыль — тёплые грязные крупинки, кружатся, полупрозрачные
+      { grav: 0,   sway: 1,   rot: 0, blink: 0,   shape: 'circle', hue: [25,45],  sat: 28, lit: [38,58], sizeMul: 1.15,alphaMul: .75, life: 0 },
+      // 1 Снег — падение с покачиванием, снежинки, белые
+      { grav: .35, sway: 1,   rot: 1, blink: 0,   shape: 'snowflake', hue: [200,215], sat: 15, lit: [82,95], sizeMul: 1.5, alphaMul: .9,  life: 0 },
+      // 2 Пепел — медленное падение, вращение, квадраты, тёмные
+      { grav: .15, sway: 1,   rot: 1, blink: 0,   shape: 'rect',   hue: [15,35],   sat: 12, lit: [28,48], sizeMul: 1.2, alphaMul: .85, life: 0 },
+      // 3 Капли — быстрое падение, вытянутые эллипсы, голубые
+      { grav: 1.6, sway: .15, rot: 0, blink: 0,   shape: 'ellipse',hue: [195,210], sat: 65, lit: [58,78], sizeMul: .8,  alphaMul: .7,  life: 0 },
+      // 4 Звёзды — статичные, мерцают, звёзды, золотые
+      { grav: 0,   sway: .25, rot: 0, blink: 1,   shape: 'star',   hue: [42,58],   sat: 88, lit: [62,92], sizeMul: 1,   alphaMul: 1,   life: 0 },
+      // 5 Искры — быстрые, короткая жизнь, точки с вспышкой, оранжевые
+      { grav: .5,  sway: .4,  rot: 0, blink: .3,  shape: 'spark',  hue: [18,48],   sat: 100,lit: [62,92], sizeMul: .55, alphaMul: 1,   life: 1 },
+      // 6 Электрозаряды — рывки, крестики, голубые
+      { grav: 0,   sway: 0,   rot: 0, blink: .6,  shape: 'cross',  hue: [182,198], sat: 100,lit: [70,95], sizeMul: .8,  alphaMul: 1,   life: .5 },
+      // 7 Метеориты — очень быстрые, с хвостом, эллипсы, огненные
+      { grav: .25, sway: 0,   rot: 0, blink: 0,   shape: 'meteor', hue: [10,38],   sat: 100,lit: [58,85], sizeMul: 1,   alphaMul: 1,   life: 1, fast: true },
+      // 8 Пузыри — подъём вверх, круги с бликом, голубые
+      { grav: -.35,sway: 1,   rot: 0, blink: 0,   shape: 'bubble', hue: [188,218], sat: 55, lit: [70,92], sizeMul: 1.35,alphaMul: .6,  life: 0 },
+      // 9 Лепестки — падение с вращением, эллипсы, розовые
+      { grav: .22, sway: 1,   rot: 1, blink: 0,   shape: 'petal',  hue: [318,348], sat: 68, lit: [70,90], sizeMul: 1.2, alphaMul: .8,  life: 0 },
+    ];
+    const st = STYLES[S.particleStyle] || STYLES[0];
+
+    // При смене стиля пересоздаём частицы — иначе цвета прилипают
+    if (render._partStyle !== S.particleStyle) {
+      render._partStyle = S.particleStyle;
+      parts.length = 0;
+    }
+
+    // Создание / удаление частиц
+    while (parts.length < target) {
+      const isShort = st.life > 0;
+      parts.push({
+        x: Math.random()*W, y: Math.random()*H,
+        size: Math.random()*4.5+2.5,
+        alpha: Math.random()*0.5+0.25,
+        hue: st.hue[0] + Math.random()*(st.hue[1]-st.hue[0]),
+        sat: st.sat + Math.random()*12-6,
+        lit: st.lit[0] + Math.random()*(st.lit[1]-st.lit[0]),
+        depth: Math.random(),
+        vx: (Math.random()-0.5)*2, vy: (Math.random()-0.5)*2,
+        swirlPhase: Math.random()*Math.PI*2,
+        swirlSpeed: 0.4 + Math.random()*1.6,
+        drift: 0.3 + Math.random()*1.2,
+        rot: Math.random()*Math.PI*2,
+        rotSpeed: (Math.random()-0.5)*0.08,
+        blinkPhase: Math.random()*Math.PI*2,
+        life: isShort ? 0 : 1,
+        maxLife: 0.4 + Math.random()*0.6,
+        trail: []
+      });
+    }
+    while (parts.length > target) parts.pop();
+
+    // Скорость: базовая + аудио-буст с плавностью
+    const baseSpeed = S.particleSpeed / 30;
+    let pSpeed = baseSpeed;
+    if (S.particleAudio && audioData) {
+      const targetSpeed = baseSpeed * (1 + audioBass * (S.particleAudioStrength / 50) * 2);
+      const smooth = 1 - (S.particleSmooth / 100) * 0.92;
+      render._pSpd = (render._pSpd || baseSpeed) + (targetSpeed - (render._pSpd || baseSpeed)) * smooth;
+      pSpeed = render._pSpd;
+    } else {
+      render._pSpd = baseSpeed;
+    }
+
+    const dir = S.particleDir;
+    const Pp = S.parallax;
+    const frameT = frameCount * 0.02;
+    const chaos = S.particleChaos / 100;
+    const trailOn = S.particleTrail;
+    const trailLen = Math.floor(S.particleTrailLength / 12); // 0..8 точек
+    const trailAlpha = S.particleTrailOpacity / 100;
+    const trailW = S.particleTrailWidth / 5;
+    const mxx = S.mirrorH ? -1 : 1, myy = S.mirrorV ? -1 : 1;
+
+    for (let pi = 0; pi < parts.length; pi++) {
+      const p = parts[pi];
+
+      // --- Движение по стилю ---
+      // Гравитация (вниз/вверх)
+      p.vy += st.grav * pSpeed * 0.08;
+      // Затухание скорости
+      p.vx *= 0.98; p.vy *= 0.98;
+
+      // Основное направление (настраиваемое)
+      const dirSpeed = pSpeed * (0.7 + p.depth * 0.6);
+      let dirX = 0, dirY = 0;
+      if (dir === 0) dirY = -dirSpeed;
+      else if (dir === 1) dirY = dirSpeed;
+      else if (dir === 2) dirX = -dirSpeed;
+      else if (dir === 3) dirX = dirSpeed;
+      else { dirX = (Math.random()-0.5)*dirSpeed; dirY = (Math.random()-0.5)*dirSpeed; }
+
+      // Покачивание (хаотичность)
+      const t = frameT * p.swirlSpeed + p.swirlPhase;
+      const driftAmt = (Math.sin(t) * p.drift + Math.sin(t * 0.7 + 1.3) * p.drift * 0.5) * chaos;
+      let driftX = 0, driftY = 0;
+      if (st.sway > 0) {
+        if (dir === 0 || dir === 1 || st.grav !== 0) driftX = driftAmt * st.sway;
+        else driftY = driftAmt * st.sway;
+      }
+
+      // Рывки (электрозаряды)
+      if (st.shape === 'cross' && Math.random() < 0.04) {
+        p.vx += (Math.random() - 0.5) * 14;
+        p.vy += (Math.random() - 0.5) * 14;
+      }
+
+      // Вращение
+      if (st.rot) p.rot += p.rotSpeed;
+
+      // Итоговая позиция
+      p.x += dirX + driftX + p.vx;
+      p.y += dirY + driftY + p.vy;
+
+      // Параллакс
+      if (Pp > 0 && S.particleParallax) {
+        p.x += (mx - 0.5) * Pp * p.depth * 0.15 * mxx;
+        p.y += (my - 0.5) * Pp * p.depth * 0.08 * myy;
+      }
+
+      // Короткая жизнь (искры, метеориты, электро) с плавным затуханием
+      if (st.life > 0) {
+        p.life -= 0.012 * st.life;
+        if (p.life <= 0) {
+          // Пересоздаём: искры — из случайной точки, метеориты — с края
+          if (st.shape === 'meteor') {
+            // Метеорит входит с края
+            const side = Math.random() < 0.5;
+            p.x = side ? Math.random() * W : -20;
+            p.y = side ? -20 : Math.random() * H;
+            const ang = Math.atan2(H - p.y, W * 0.5 - p.x) + (Math.random() - 0.5) * 0.6;
+            const spd = 8 + Math.random() * 10;
+            p.vx = Math.cos(ang) * spd;
+            p.vy = Math.sin(ang) * spd;
+          } else {
+            p.x = Math.random() * W;
+            p.y = st.grav > 0 ? -10 : Math.random() * H;
+            p.vx = (Math.random() - 0.5) * 6;
+            p.vy = (Math.random() - 0.5) * 6 + st.grav * 3;
+          }
+          p.life = 0.6 + Math.random() * 0.4;
+          p.trail = [];
+          p.popping = 0;
+        }
+      }
+
+      // Переработка (для обычных частиц)
+      if (st.life === 0) {
+        // Пузыри лопаются, когда поднимаются высоко
+        if (st.shape === 'bubble' && p.y < H * 0.25) {
+          p.popping = (p.popping || 0) + 0.06;
+          if (p.popping >= 1) {
+            p.x = Math.random() * W;
+            p.y = H + 10;
+            p.popping = 0;
+            p.trail = [];
+          }
+        } else {
+          let respawned = false;
+          if (p.y < -8) { p.y = H + 8; p.x = Math.random() * W; respawned = true; }
+          else if (p.y > H + 8) { p.y = -8; p.x = Math.random() * W; respawned = true; }
+          else if (p.x < -8) { p.x = W + 8; p.y = Math.random() * H; respawned = true; }
+          else if (p.x > W + 8) { p.x = -8; p.y = Math.random() * H; respawned = true; }
+          // Очищаем шлейф при телепортации — иначе линия тянется через экран
+          if (respawned) p.trail = [];
+        }
+      }
+
+      // --- Шлейф ---
+      if (trailOn && trailLen > 0) {
+        p.trail.push({ x: p.x, y: p.y });
+        if (p.trail.length > trailLen) p.trail.shift();
+      }
+
+      // --- Отрисовка ---
+      const pScale = (1 + (PERSP > 0 ? PERSP * p.depth * 0.4 : 0)) * (S.particleSize / 50) * 1.6;
+      const ps = p.size * pScale * st.sizeMul;
+      let alpha = p.alpha * (0.6 + p.depth * 0.4) * st.alphaMul;
+      if (st.life > 0) alpha *= Math.max(0, Math.min(1, p.life));
+
+      // Шлейф (рисуем до частицы)
+      if (trailOn && p.trail.length > 1) {
+        mctx.globalAlpha = alpha * trailAlpha * 0.6;
+        mctx.strokeStyle = `hsl(${p.hue},${p.sat}%,${p.lit}%)`;
+        mctx.lineWidth = Math.max(0.5, ps * 0.35 * trailW);
+        mctx.lineCap = 'round';
+        mctx.beginPath();
+        mctx.moveTo(p.trail[0].x, p.trail[0].y);
+        for (let ti = 1; ti < p.trail.length; ti++) mctx.lineTo(p.trail[ti].x, p.trail[ti].y);
+        mctx.stroke();
+      }
+
+      // Мерцание (звёзды, электро)
+      if (st.blink > 0) {
+        alpha *= 0.55 + 0.45 * Math.sin(frameT * 3 + p.blinkPhase);
+      }
+
+      mctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+      mctx.fillStyle = `hsl(${p.hue},${p.sat}%,${p.lit}%)`;
+
+      // Форма частицы
+      switch (st.shape) {
+        case 'circle':
+          mctx.beginPath();
+          mctx.arc(p.x, p.y, ps * 0.5, 0, Math.PI * 2);
+          mctx.fill();
+          break;
+        case 'rect':
+          mctx.fillRect(p.x - ps/2, p.y - ps/2, ps, ps);
+          break;
+        case 'ellipse': {
+          // Капля: вытянутый эллипс с закруглённым низом
+          mctx.beginPath();
+          mctx.ellipse(p.x, p.y, ps * 0.28, ps * 0.7, 0, 0, Math.PI * 2);
+          mctx.fill();
+          mctx.beginPath();
+          mctx.ellipse(p.x, p.y + ps * 0.35, ps * 0.32, ps * 0.32, 0, 0, Math.PI * 2);
+          mctx.fill();
+          break;
+        }
+        case 'snowflake': {
+          // Снежинка: 6 лучей с веточками
+          const sr = ps * 0.65;
+          mctx.lineWidth = Math.max(0.8, ps * 0.14);
+          mctx.strokeStyle = mctx.fillStyle;
+          mctx.lineCap = 'round';
+          mctx.beginPath();
+          for (let b = 0; b < 6; b++) {
+            const ang = p.rot + b * Math.PI / 3;
+            const ex = p.x + Math.cos(ang) * sr;
+            const ey = p.y + Math.sin(ang) * sr;
+            mctx.moveTo(p.x, p.y);
+            mctx.lineTo(ex, ey);
+            // Веточки
+            const mx = p.x + Math.cos(ang) * sr * 0.55;
+            const my = p.y + Math.sin(ang) * sr * 0.55;
+            const va = ang + Math.PI / 5;
+            const vb = ang - Math.PI / 5;
+            mctx.moveTo(mx, my);
+            mctx.lineTo(mx + Math.cos(va) * sr * 0.3, my + Math.sin(va) * sr * 0.3);
+            mctx.moveTo(mx, my);
+            mctx.lineTo(mx + Math.cos(vb) * sr * 0.3, my + Math.sin(vb) * sr * 0.3);
+          }
+          mctx.stroke();
+          break;
+        }
+        case 'star': {
+          mctx.beginPath();
+          const spikes = 4, outer = ps * 0.55, inner = ps * 0.22;
+          for (let s = 0; s < spikes * 2; s++) {
+            const r = s % 2 === 0 ? outer : inner;
+            const ang = (s * Math.PI / spikes) + frameT * 0.3 + p.rot;
+            const sx = p.x + Math.cos(ang) * r;
+            const sy = p.y + Math.sin(ang) * r;
+            if (s === 0) mctx.moveTo(sx, sy); else mctx.lineTo(sx, sy);
+          }
+          mctx.closePath();
+          mctx.fill();
+          break;
+        }
+        case 'spark': {
+          // Ядро + вспышка
+          mctx.beginPath();
+          mctx.arc(p.x, p.y, ps * 0.45, 0, Math.PI * 2);
+          mctx.fill();
+          mctx.globalAlpha = alpha * 0.25;
+          mctx.beginPath();
+          mctx.arc(p.x, p.y, ps * 1.3, 0, Math.PI * 2);
+          mctx.fill();
+          break;
+        }
+        case 'cross': {
+          // Молния: зигзаг
+          const cs = ps * 0.9;
+          mctx.lineWidth = Math.max(1, ps * 0.16);
+          mctx.strokeStyle = mctx.fillStyle;
+          mctx.lineJoin = 'round';
+          mctx.lineCap = 'round';
+          mctx.beginPath();
+          let lx = p.x - cs * 0.3, ly = p.y - cs;
+          mctx.moveTo(lx, ly);
+          const segs = 4;
+          for (let s = 0; s < segs; s++) {
+            lx += (Math.random() - 0.5) * cs * 0.7;
+            ly += (cs * 2) / segs;
+            mctx.lineTo(lx, ly);
+          }
+          mctx.stroke();
+          // Вспышка
+          mctx.globalAlpha = alpha * 0.3;
+          mctx.beginPath();
+          mctx.arc(p.x, p.y, ps * 1.1, 0, Math.PI * 2);
+          mctx.fill();
+          break;
+        }
+        case 'meteor': {
+          // Градиентный хвост: яркий спереди, тающий сзади
+          const tl = ps * 4.5;
+          const ang = Math.atan2(p.vy, p.vx);
+          const grad = mctx.createLinearGradient(
+            p.x - Math.cos(ang) * tl, p.y - Math.sin(ang) * tl,
+            p.x, p.y
+          );
+          grad.addColorStop(0, `hsla(${p.hue},${p.sat}%,${p.lit}%,0)`);
+          grad.addColorStop(0.6, `hsla(${p.hue},${p.sat}%,${p.lit}%,0.55)`);
+          grad.addColorStop(1, `hsla(${p.hue},100%,92%,1)`);
+          mctx.fillStyle = grad;
+          mctx.beginPath();
+          mctx.ellipse(
+            p.x - Math.cos(ang) * tl * 0.5, p.y - Math.sin(ang) * tl * 0.5,
+            tl * 0.5, ps * 0.42, ang, 0, Math.PI * 2
+          );
+          mctx.fill();
+          // Яркое ядро
+          mctx.fillStyle = `hsla(${p.hue},100%,95%,1)`;
+          mctx.beginPath();
+          mctx.arc(p.x, p.y, ps * 0.42, 0, Math.PI * 2);
+          mctx.fill();
+          // Вспышка в конце жизни
+          if (p.life < 0.25) {
+            const fl = (0.25 - p.life) / 0.25;
+            mctx.globalAlpha = alpha * fl * 0.75;
+            mctx.fillStyle = `hsla(${p.hue},100%,88%,1)`;
+            mctx.beginPath();
+            mctx.arc(p.x, p.y, ps * (0.5 + fl * 3.2), 0, Math.PI * 2);
+            mctx.fill();
+          }
+          break;
+        }
+        case 'bubble': {
+          // Пузырь: при лопании расширяется и вспыхивает
+          const pop = p.popping || 0;
+          const popScale = 1 + pop * 1.8;
+          const popAlpha = alpha * (1 - pop * 0.85);
+          const br = ps * 0.55 * popScale;
+          mctx.globalAlpha = popAlpha;
+          mctx.beginPath();
+          mctx.arc(p.x, p.y, br, 0, Math.PI * 2);
+          mctx.fill();
+          // Блик
+          mctx.globalAlpha = popAlpha * 0.7;
+          mctx.fillStyle = 'rgba(255,255,255,0.85)';
+          mctx.beginPath();
+          mctx.arc(p.x - br * 0.3, p.y - br * 0.3, br * 0.22, 0, Math.PI * 2);
+          mctx.fill();
+          // Кольцо при лопании
+          if (pop > 0) {
+            mctx.globalAlpha = popAlpha * 0.65;
+            mctx.strokeStyle = `hsla(${p.hue},70%,90%,1)`;
+            mctx.lineWidth = 1.5 + pop * 2.5;
+            mctx.beginPath();
+            mctx.arc(p.x, p.y, br * (1 + pop * 0.55), 0, Math.PI * 2);
+            mctx.stroke();
+          }
+          break;
+        }
+        case 'petal': {
+          // Лист: эллипс с прожилкой
+          mctx.beginPath();
+          mctx.ellipse(p.x, p.y, ps * 0.5, ps * 0.24, p.rot, 0, Math.PI * 2);
+          mctx.fill();
+          // Прожилка
+          mctx.globalAlpha = alpha * 0.45;
+          mctx.strokeStyle = 'rgba(255,255,255,0.6)';
+          mctx.lineWidth = Math.max(0.5, ps * 0.06);
+          mctx.beginPath();
+          const pr = ps * 0.48;
+          mctx.moveTo(p.x - Math.cos(p.rot) * pr, p.y - Math.sin(p.rot) * pr);
+          mctx.lineTo(p.x + Math.cos(p.rot) * pr, p.y + Math.sin(p.rot) * pr);
+          mctx.stroke();
+          break;
+        }
+      }
+    }
+    mctx.globalAlpha = 1;
+
+    // === Молнии: растущие цепочки зигзагов (стиль Electric) ===
+    if (S.particleStyle === 6) {
+      if (!render._bolts) render._bolts = [];
+      const bolts = render._bolts;
+
+      // С шансом порождаем новую молнию от случайной частицы
+      if (Math.random() < 0.06 && parts.length > 0) {
+        const src = parts[Math.floor(Math.random() * parts.length)];
+        const ang = Math.random() * Math.PI * 2;
+        const dist = 80 + Math.random() * 260;
+        bolts.push({
+          x: src.x, y: src.y,
+          tx: src.x + Math.cos(ang) * dist,
+          ty: src.y + Math.sin(ang) * dist,
+          points: [{ x: src.x, y: src.y }],
+          step: 0,
+          maxSteps: 8 + Math.floor(Math.random() * 8),
+          life: 1, fading: false,
+          hue: st.hue[0] + Math.random() * (st.hue[1] - st.hue[0])
+        });
+      }
+
+      // Рост и затухание молний
+      for (let bi = bolts.length - 1; bi >= 0; bi--) {
+        const b = bolts[bi];
+        if (!b.fading) {
+          if (b.step < b.maxSteps) {
+            const t = (b.step + 1) / b.maxSteps;
+            const px = b.x + (b.tx - b.x) * t;
+            const py = b.y + (b.ty - b.y) * t;
+            const jx = (Math.random() - 0.5) * 28;
+            const jy = (Math.random() - 0.5) * 28;
+            b.points.push({ x: px + jx, y: py + jy });
+            b.step++;
+          } else {
+            b.fading = true;
+          }
+        } else {
+          b.life -= 0.06;
+          if (b.life <= 0) { bolts.splice(bi, 1); continue; }
+        }
+
+        if (b.points.length > 1) {
+          const alpha = b.fading ? b.life : 0.85 + 0.15 * Math.sin(frameT * 12 + bi);
+          mctx.globalAlpha = alpha * 0.22;
+          mctx.strokeStyle = `hsl(${b.hue},100%,85%)`;
+          mctx.lineWidth = 6;
+          mctx.lineJoin = 'round';
+          mctx.lineCap = 'round';
+          mctx.beginPath();
+          mctx.moveTo(b.points[0].x, b.points[0].y);
+          for (let k = 1; k < b.points.length; k++) mctx.lineTo(b.points[k].x, b.points[k].y);
+          mctx.stroke();
+          mctx.globalAlpha = alpha;
+          mctx.strokeStyle = `hsl(${b.hue},100%,97%)`;
+          mctx.lineWidth = 2;
+          mctx.stroke();
+          if (b.fading && b.points.length > 1) {
+            const tip = b.points[b.points.length - 1];
+            mctx.globalAlpha = alpha * 0.5;
+            mctx.fillStyle = `hsl(${b.hue},100%,90%)`;
+            mctx.beginPath();
+            mctx.arc(tip.x, tip.y, 5 + (1 - b.life) * 10, 0, Math.PI * 2);
+            mctx.fill();
+          }
+        }
+      }
+      mctx.globalAlpha = 1;
+    } else if (render._bolts && render._bolts.length) {
+      render._bolts.length = 0;
+    }
+  }
+
+  // === Тряска камеры от музыки (с плавностью и масштабом) + зеркало + дыхание ===
+  let shakeStr = '';
+  if (S.cameraShake && audioData) {
+    const sAmt = audioBass * (S.cameraShakeSens / 50) * (S.cameraShakeScale / 50) * 16;
+    const lerp = 1 - (S.cameraShakeSmooth / 100) * 0.92;
+    render._sx = render._sx || 0; render._sy = render._sy || 0;
+    render._sx += ((Math.random() - 0.5) * sAmt - render._sx) * lerp;
+    render._sy += ((Math.random() - 0.5) * sAmt - render._sy) * lerp;
+    if (Math.abs(render._sx) > 0.3 || Math.abs(render._sy) > 0.3) {
+      shakeStr = `translate(${render._sx.toFixed(1)}px,${render._sy.toFixed(1)}px)`;
+    }
+  }
+  const mirrorStr = (S.mirrorH ? ' scaleX(-1)' : '') + (S.mirrorV ? ' scaleY(-1)' : '');
+  // Дыхание масштаба теперь в шейдере — CSS-масштаб размывал символы
+  const breatheStr = '';
+  document.getElementById('wrap').style.transform = (shakeStr + mirrorStr + breatheStr).trim() || '';
+
+  // === Глитч ===
+  if (S.glitchIntensity > 0 && Math.random() < (S.glitchFreq / 100) * 0.12) {
+    const gi = S.glitchIntensity / 100;
+    const slices = 1 + (gi * 4) | 0;
+    for (let i = 0; i < slices; i++) {
+      const sy = Math.random() * H, sh = Math.random() * 30 + 5;
+      const off = (Math.random() - 0.5) * S.glitchSlice * gi * 25;
+      mctx.drawImage(main, 0, sy, W, sh, off, sy, W, sh);
+    }
+    if (S.glitchColor) {
+      mctx.globalAlpha = gi * 0.35;
+      mctx.drawImage(main, 4, 0);
+      mctx.drawImage(main, -4, 0);
+      mctx.globalAlpha = 1;
+    }
+  }
+
+  // === VHS-эффект (4 стиля) ===
+  if (S.vhsStyle > 0) {
+    const inten = S.vhsIntensity / 100;
+    const chroma = (S.vhsChroma / 100) * inten;
+    const track = (S.vhsTracking / 100) * inten;
+    const noise = (S.vhsNoise / 100) * inten;
+    const t = frameCount * 0.05;
+    const style = S.vhsStyle;
+
+    // 1) Цветовая аберрация (RGB-сдвиг через screen-blend копии с hue-rotate)
+    if (chroma > 0.01) {
+      const shift = 2 + chroma * 10 * (style === 3 ? 1.8 : 1);
+      mctx.globalCompositeOperation = 'screen';
+      mctx.globalAlpha = chroma * 0.6;
+      mctx.filter = 'hue-rotate(-40deg) saturate(2)';
+      mctx.drawImage(main, -shift, 0);
+      mctx.filter = 'hue-rotate(160deg) saturate(2)';
+      mctx.drawImage(main, shift, 0);
+      mctx.filter = 'none';
+      mctx.globalAlpha = 1;
+      mctx.globalCompositeOperation = 'source-over';
+    }
+
+    // 2) Полосы трекинга / перемотки (горизонтальные смещения полос)
+    if (track > 0.01) {
+      const barCount = style === 2 ? 8 + (track * 14 | 0) : 2 + (track * 5 | 0);
+      for (let i = 0; i < barCount; i++) {
+        const phase = style === 4 ? Math.sin(t * 1.4 + i * 1.7) : Math.sin(t * 0.8 + i * 2.3);
+        const by = ((i * 97 + phase * 40) % H + H) % H;
+        const bh = style === 2 ? (4 + track * 22 | 0) : (2 + track * 10 | 0);
+        const off = phase * (style === 2 ? 60 : 22) * track;
+        mctx.drawImage(main, 0, by, W, bh, off, by, W, bh);
+        // тёмная полоса трекинга
+        if (style === 2 || style === 4) {
+          mctx.fillStyle = `rgba(0,0,0,${0.25 * track})`;
+          mctx.fillRect(0, by, W, bh * 0.4);
+        }
+      }
+      mctx.fillStyle = '#000';
+    }
+
+    // 3) Вертикальное дрожание (Tracking-стиль)
+    if (style === 4 && track > 0.01) {
+      const jitter = Math.sin(t * 2.2) * 3 * track;
+      mctx.drawImage(main, 0, jitter);
+    }
+
+    // 4) Шум/зерно (отдельный offscreen, чтобы не трогать обычный grain)
+    if (noise > 0.01) {
+      if (!render._vhsNoise) {
+        render._vhsNoise = document.createElement('canvas');
+        render._vhsNoise.width = 256; render._vhsNoise.height = 256;
+        render._vhsNctx = render._vhsNoise.getContext('2d');
+      }
+      const nv = noise * 140;
+      const nid = render._vhsNctx.createImageData(256, 256);
+      const nd = nid.data;
+      for (let i = 0; i < nd.length; i += 4) {
+        const v = (Math.random() * nv) | 0;
+        nd[i] = nd[i+1] = nd[i+2] = v;
+        nd[i+3] = 255;
+      }
+      render._vhsNctx.putImageData(nid, 0, 0);
+      mctx.globalAlpha = Math.min(0.55, noise * 0.5);
+      mctx.globalCompositeOperation = 'overlay';
+      mctx.drawImage(render._vhsNoise, 0, 0, W, H);
+      mctx.globalCompositeOperation = 'source-over';
+      mctx.globalAlpha = 1;
+    }
+  }
+
+  // === Спектр-полоса из символов (широкие полосы, минимальный зазор) ===
+  if (S.spectrumBar && audioData) {
+    const bars = 64, colW = W / bars, fs = S.fontSize;
+    mctx.font = `bold ${fs}px Consolas,monospace`;
+    mctx.textBaseline = 'bottom';
+    for (let i = 0; i < bars; i++) {
+      const v = (audioData[i * 2] || 0) * (S.spectrumIntensity / 100);
+      const charCount = Math.max(1, (v * 16) | 0);
+      const chIdx = Math.max(1, Math.min(RAMP.length - 1, (v * (RAMP.length - 1)) | 0));
+      mctx.fillStyle = `hsl(${185 + i * 1.5}, 80%, ${45 + v * 35}%)`;
+      // Каждая полоса = 2 колонки символов, без зазоров
+      for (let j = 0; j < charCount; j++) {
+        const y = H - j * fs * 1.1 - 2;
+        mctx.fillText(RAMP[chIdx], i * colW, y);
+        mctx.fillText(RAMP[chIdx], i * colW + fs * 0.6, y);
+      }
+    }
+    mctx.textBaseline = 'top';
+  }
+
+  // === Хвост курсора из символов (плотный след) ===
+  if (S.trail && trailPts.length > 1) {
+    const nowT = performance.now();
+    for (let i = 0; i < trailPts.length; i++) {
+      const p = trailPts[i];
+      const age = (nowT - p.t) / 1200;
+      if (age > 1) continue;
+      const fade = 1 - age;
+      const chIdx = Math.max(1, Math.min(RAMP.length - 1, (fade * (RAMP.length - 1)) | 0));
+      mctx.globalAlpha = fade * (S.trailIntensity / 100) * 0.8;
+      mctx.font = `bold ${(S.fontSize * (1 + fade * 0.8)).toFixed(1)}px Consolas,monospace`;
+      mctx.fillStyle = `hsl(${200 + i * 2}, 85%, 65%)`;
+      const sz = S.fontSize * (1 + fade * 0.8);
+      mctx.fillText(RAMP[chIdx], p.x - sz / 2, p.y - sz / 2);
+    }
+    mctx.globalAlpha = 1;
+    mctx.font = `bold ${S.fontSize}px Consolas,monospace`;
+  }
+
+  // === Оверлеи: виньетка, сканлайны, зерно ===
+  vignetteEl.style.opacity = S.vignette / 100;
+  scanlinesEl.style.opacity = S.scanlines ? S.scanlineIntensity / 100 : 0;
+  grainEl.style.opacity = S.grain / 100;
+  if (S.grain > 0 && (frameCount & 2) === 0) {
+    // Размер зерна: мелкое (768) до крупного (96). По умолчанию очень мелкое.
+    const gSize = Math.max(96, Math.min(768, 768 - (S.grainSize - 1) * 7.4) | 0);
+    if (grainEl.width !== gSize) { grainEl.width = gSize; grainEl.height = gSize; }
+    const gd = grainCtx.createImageData(gSize, gSize);
+    const d = gd.data;
+    for (let i = 0; i < d.length; i += 4) {
+      const v = (Math.random() * 255) | 0;
+      d[i] = d[i+1] = d[i+2] = v;
+      d[i+3] = 255;
+    }
+    grainCtx.putImageData(gd, 0, 0);
+  }
+}
+
+// ============================================================
+//  ЦИКЛ
+// ============================================================
+let lastTime = 0, frameCount = 0, fpsCount = 0, fpsTimer = 0;
+function loop(time) {
+  requestAnimationFrame(loop);
+  // Ограничение FPS (запас 2мс, чтобы не терять кадры на границе)
+  if (S.fpsLimit > 0 && time - lastTime < 1000 / S.fpsLimit - 2) return;
+  if (S.batterySaver && time - lastTime < 33) return;
+  frameCount++;
+  if (time - fpsTimer >= 1000) {
+    fpsEl.textContent = `FPS:${fpsCount} | ${cols}x${rows} | ${S.fontSize}px`;
+    fpsCount = 0; fpsTimer = time;
+    fpsEl.classList.toggle('off', !S.showFps);
+  }
+  lastTime = time;
+  if (!paused) render();
+}
+
+// ============================================================
+//  ЗАГРУЗКА МЕДИА
+// ============================================================
+
+// Загрузка файла из IndexedDB
+async function loadFromDB() {
+  try {
+    const db = await new Promise((resolve, reject) => {
+      const req = indexedDB.open('ascii-wallpaper-db', 1);
+      req.onupgradeneeded = () => { req.result.createObjectStore('files'); };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+    const tx = db.transaction('files', 'readonly');
+    const req = tx.objectStore('files').get('current-media');
+    req.onsuccess = () => {
+      if (req.result) loadFile(req.result);
+    };
+  } catch(e) {}
+}
+
+loadFromDB();
+
+// === ЗАГРУЗКА ФАЙЛОВ ===
+function openFileDialog() {
+  // Пробуем разные способы открыть диалог
+  try {
+    const input = $('fileInput');
+    input.value = ''; // сбрасываем для повторного выбора того же файла
+    input.click();
+  } catch(e) {
+    console.log('fileInput.click failed:', e);
+    // Fallback: prompt для пути
+    const path = prompt('Введи путь к файлу (видео или изображение):', '');
+    if (path) {
+      // Пробуем загрузить как blob
+      fetch(path).then(r => r.blob()).then(blob => {
+        const file = new File([blob], path.split(/[\\/]/).pop(), { type: blob.type });
+        loadFile(file);
+      }).catch(() => alert('Не удалось загрузить файл: ' + path));
+    }
+  }
+}
+
+function loadFile(file) {
+  if (!file) return;
+  if (file.type.startsWith('video/') || file.name.match(/\.(mp4|webm|avi|mov|mkv)$/i)) {
+    isImage = false;
+    video.src = URL.createObjectURL(file);
+    video.play();
+  } else if (file.type.startsWith('image/') || file.name.match(/\.(png|jpg|jpeg|gif|webp|bmp)$/i)) {
+    isImage = true;
+    img = new Image();
+    img.onload = () => { resize(); needRebuild = true; };
+    img.src = URL.createObjectURL(file);
+    video.pause();
+  }
+  placeholder.classList.add('hidden');
+  needRebuild = true;
+}
+
+$('fileInput').addEventListener('change', e => {
+  if (e.target.files && e.target.files[0]) loadFile(e.target.files[0]);
+});
+
+// Кнопка загрузки — используем openFileDialog
+document.querySelectorAll('[onclick*="fileInput"]').forEach(btn => {
+  btn.removeAttribute('onclick');
+  btn.addEventListener('click', e => {
+    e.preventDefault();
+    e.stopPropagation();
+    openFileDialog();
+  });
+});
+
+// Drag & Drop
+document.addEventListener('drop', e => {
+  e.preventDefault();
+  if (e.dataTransfer.files && e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]);
+});
+document.addEventListener('dragover', e => e.preventDefault());
+
+// === УПРАВЛЕНИЕ ===
+function togglePause() {
+  paused = !paused;
+  if (!isImage) paused ? video.pause() : video.play();
+}
+
+// === МЫШЬ ===
+addEventListener('mousemove', e => { tmx=e.clientX/innerWidth; tmy=e.clientY/innerHeight; });
+addEventListener('resize', () => { if(!needRebuild) resize(); });
+
+// === LIVELY PROPERTIES (главный канал настроек из Lively) ===
+// Lively вызывает ГЛОБАЛЬНУЮ функцию livelyPropertyListener(name, val)
+// при каждом изменении в окне «Настроить» и один раз при загрузке.
+
+let livelyInitDone = false;
+
+function applySetting(name, val) {
+  switch (name) {
+    case 'fontSize':   S.fontSize   = parseInt(val) || 8; needRebuild = true; break;
+    case 'brightness': S.brightness = parseInt(val); buildLUT(); uploadLUTtoWASM(); break;
+    case 'contrast':   S.contrast   = parseInt(val); buildLUT(); uploadLUTtoWASM(); break;
+    case 'saturation': S.saturation = parseInt(val); buildLUT(); uploadLUTtoWASM(); break;
+    case 'whiteLift':  S.whiteLift  = parseInt(val); buildLUT(); uploadLUTtoWASM(); break;
+    case 'glow':       S.glow       = parseInt(val); break;
+    case 'blur':       S.blur       = parseInt(val); break;
+    case 'motion':     S.motion     = parseInt(val); break;
+    case 'glowMotion': S.glowMotion = parseInt(val); break;
+    case 'parallax':   S.parallax   = parseInt(val); break;
+    case 'layers':     S.layers     = parseInt(val); break;
+    case 'persp':      S.persp      = parseInt(val); break;
+    case 'showFps':    S.showFps    = !!val; break;
+    case 'cursorRadius': S.cursorRadius = parseInt(val); break;
+    case 'cursorLift':   S.cursorLift   = parseInt(val); break;
+    case 'cursorSmooth': S.cursorSmooth = parseInt(val); break;
+    case 'vignette':         S.vignette         = parseInt(val); break;
+    case 'scanlines':        S.scanlines        = !!val; break;
+    case 'scanlineIntensity': S.scanlineIntensity = parseInt(val); break;
+    case 'grain':            S.grain            = parseInt(val); break;
+    case 'waveAmp':          S.waveAmp          = parseInt(val); break;
+    case 'waveFreq':         S.waveFreq         = parseInt(val); break;
+    case 'edgeGlow':         S.edgeGlow         = parseInt(val); break;
+    case 'edgeGlowIntensity': S.edgeGlowIntensity = parseInt(val); break;
+    case 'breathe':          S.breathe          = !!val; break;
+    case 'breatheSpeed':     S.breatheSpeed     = parseInt(val); break;
+    case 'particles':        S.particles        = !!val; break;
+    case 'particleCount':    S.particleCount    = parseInt(val); break;
+    case 'particleDir':      S.particleDir      = parseInt(val); break;
+    case 'particleSpeed':    S.particleSpeed    = parseInt(val); break;
+    case 'particleAudio':    S.particleAudio    = !!val; break;
+    case 'particleAudioStrength': S.particleAudioStrength = parseInt(val); break;
+    case 'particleSmooth':   S.particleSmooth   = parseInt(val); break;
+    case 'particleParallax': S.particleParallax = !!val; break;
+    case 'particleSize':     S.particleSize     = parseInt(val); break;
+    case 'particleStyle':    S.particleStyle    = parseInt(val); break;
+    case 'particleChaos':    S.particleChaos    = parseInt(val); break;
+    case 'particleTrail':    S.particleTrail    = !!val; break;
+    case 'particleTrailLength': S.particleTrailLength = parseInt(val); break;
+    case 'particleTrailWidth':  S.particleTrailWidth  = parseInt(val); break;
+    case 'particleTrailOpacity': S.particleTrailOpacity = parseInt(val); break;
+    case 'invert':           S.invert           = !!val; break;
+    case 'charset':          S.charset = parseInt(val); RAMP = RAMPS[S.charset] || RAMPS[0]; needRebuild = true; break;
+    case 'hueShift':         S.hueShift         = !!val; break;
+    case 'hueSpeed':         S.hueSpeed         = parseInt(val); break;
+    case 'audioGlow':        S.audioGlow        = !!val; break;
+    case 'audioGlowSens':    S.audioGlowSens    = parseInt(val); break;
+    case 'audioSize':        S.audioSize        = !!val; break;
+    case 'audioSizeSens':    S.audioSizeSens    = parseInt(val); break;
+    case 'autoSwitch':       S.autoSwitch       = !!val; setupAutoSwitch(); break;
+    case 'autoSwitchInterval': S.autoSwitchInterval = parseInt(val); setupAutoSwitch(); break;
+    case 'pauseOnFullscreen': S.pauseOnFullscreen = !!val; break;
+    case 'playbackSpeed':    S.playbackSpeed    = parseInt(val); video.playbackRate = S.playbackSpeed / 100; break;
+    case 'mirrorH':          S.mirrorH          = !!val; break;
+    case 'mirrorV':          S.mirrorV          = !!val; break;
+    case 'randomOrder':      S.randomOrder      = !!val; break;
+    case 'batterySaver':     S.batterySaver     = !!val; break;
+    case 'autostart': {
+      const was = S.autostart;
+      S.autostart = !!val;
+      if (S.autostart && !was) {
+        alert('Автозапуск обоев.\n\nЧтобы обои появлялись при старте ОС:\n1. Lively Wallpaper должен быть в автозагрузке Windows.\n2. В настройках Lively включите "Запускать с Windows" и "Восстанавливать последние обои".\n\nЕсли Lively уже в автозагрузке, но обои не появляются — включите в его настройках восстановление последнего профиля.');
+      }
+      break;
+    }
+    case 'customCharset':    S.customCharset    = val || ''; RAMP = S.customCharset || RAMPS[S.charset] || RAMPS[0]; needRebuild = true; break;
+    case 'trail':            S.trail            = !!val; break;
+    case 'trailIntensity':   S.trailIntensity   = parseInt(val); break;
+    case 'spectrumBar':      S.spectrumBar      = !!val; break;
+    case 'spectrumIntensity': S.spectrumIntensity = parseInt(val); break;
+    case 'spectrumSize':     S.spectrumSize     = !!val; break;
+    case 'spectrumSizeSens': S.spectrumSizeSens = parseInt(val); break;
+    case 'glitchIntensity':  S.glitchIntensity  = parseInt(val); break;
+    case 'glitchFreq':       S.glitchFreq       = parseInt(val); break;
+    case 'glitchSlice':      S.glitchSlice      = parseInt(val); break;
+    case 'glitchColor':      S.glitchColor      = !!val; break;
+    case 'videoSkip':        S.videoSkip        = parseInt(val); break;
+    case 'charSkip':         S.charSkip         = parseInt(val); break;
+    case 'fpsLimit':         S.fpsLimit         = parseInt(val); break;
+    case 'vhsStyle':         S.vhsStyle         = parseInt(val); break;
+    case 'vhsIntensity':     S.vhsIntensity     = parseInt(val); break;
+    case 'vhsNoise':         S.vhsNoise         = parseInt(val); break;
+    case 'vhsTracking':      S.vhsTracking      = parseInt(val); break;
+    case 'vhsChroma':        S.vhsChroma        = parseInt(val); break;
+    case 'crtCurve':         S.crtCurve         = parseInt(val); break;
+    case 'crtZoom':          S.crtZoom          = parseInt(val); break;
+    case 'grainSize':        S.grainSize        = parseInt(val); break;
+    case 'cameraShake':      S.cameraShake      = !!val; break;
+    case 'cameraShakeSens':  S.cameraShakeSens  = parseInt(val); break;
+    case 'cameraShakeScale': S.cameraShakeScale = parseInt(val); break;
+    case 'cameraShakeSmooth': S.cameraShakeSmooth = parseInt(val); break;
+    case 'btnExport': prompt('Настройки (скопируйте):', JSON.stringify(S)); break;
+    case 'importBox': try { const p = JSON.parse(val); for (const k in p) if (k in DEFAULTS) S[k] = p[k]; needRebuild = true; save(); } catch(e) {} break;
+  }
+}
+
+// === Автосмена видео ===
+const knownVideos = ['demo1.mp4', 'demo2.mp4', 'demo3.mp4', 'demo4.mp4', 'demo5.mp4', 'demo6.mp4'];
+let autoSwitchTimer = null, currentVideoIdx = 0;
+function setupAutoSwitch() {
+  if (autoSwitchTimer) { clearInterval(autoSwitchTimer); autoSwitchTimer = null; }
+  if (S.autoSwitch && S.autoSwitchInterval > 0 && knownVideos.length > 1) {
+    autoSwitchTimer = setInterval(() => {
+      if (paused) return;
+      currentVideoIdx = S.randomOrder
+        ? Math.floor(Math.random() * knownVideos.length)
+        : (currentVideoIdx + 1) % knownVideos.length;
+      loadMediaFromPath(knownVideos[currentVideoIdx]);
+    }, S.autoSwitchInterval * 1000);
+  }
+}
+
+// === Аудио-реактивность ===
+let audioBass = 0, audioFlash = 0, audioData = null;
+function livelyAudioListener(audioArray) {
+  if (!audioArray || audioArray.length < 10) return;
+  audioData = audioArray;
+  let bass = 0;
+  for (let i = 0; i <= 10; i++) bass += (audioArray[i] || 0);
+  bass /= 11;
+  audioBass = bass;
+  audioFlash *= 0.88;
+}
+
+// === Клик-волны ===
+const clickWaves = [];
+document.addEventListener('pointerdown', e => {
+  if (S.clickWave && e.button === 0) {
+    clickWaves.push({ x: e.clientX, y: e.clientY, birth: performance.now(), str: S.clickWaveIntensity / 100 });
+    if (clickWaves.length > 6) clickWaves.shift();
+  }
+});
+
+// === Хвост курсора ===
+const trailPts = [];
+document.addEventListener('mousemove', e => {
+  trailPts.push({ x: e.clientX, y: e.clientY, t: performance.now() });
+  if (trailPts.length > 80) trailPts.shift();
+});
+
+// === Пауза в полноэкранном режиме (Lively вызывает при запуске игр/фуллскрина) ===
+function livelyWallpaperPlaybackChanged(data) {
+  try {
+    const obj = JSON.parse(data);
+    if (S.pauseOnFullscreen) {
+      paused = obj.IsPaused;
+      if (paused) { video.pause(); } else { video.play().catch(()=>{}); }
+    }
+  } catch(e) {}
+}
+
+// Загрузка медиа по относительному пути (из folderDropdown)
+function loadMediaFromPath(path) {
+  if (!path) return;
+  let url = String(path).replace(/\\/g, '/');
+  if (!url.includes('/')) url = 'videos/' + url;
+  if (/\.(png|jpe?g|gif|webp|bmp)$/i.test(url)) {
+    isImage = true;
+    img = new Image();
+    img.onload = () => { resize(); needRebuild = true; };
+    img.src = url;
+    video.pause();
+  } else {
+    isImage = false;
+    video.src = url;
+    video.play().catch(()=>{});
+  }
+  placeholder.classList.add('hidden');
+  needRebuild = true;
+}
+
+function livelyPropertyListener(name, val) {
+  // Выбор видео из папки videos
+  if (name === 'videoSelect') {
+    if (val) loadMediaFromPath(val);
+    return;
+  }
+  // Лейблы-разделители
+  if (typeof name === 'string' && name.indexOf('label') === 0) return;
+
+  // При инициализации Lively шлёт свойства (часто дефолты). Если пользователь
+  // менял эту настройку — не даём присланному дефолту её затереть.
+  if (!livelyInitDone && savedKeys.has(name) && val === DEFAULTS[name]) return;
+
+  applySetting(name, val);
+  saveDebounced();
+}
+
+// Через 2 секунды инициализация считается завершённой
+setTimeout(() => { livelyInitDone = true; }, 2000);
+
+// === СТАРТ ===
+buildSprites();
+resize();
+buildLUT();
+// WASM сам зальёт LUT и маски в initWASM(), когда модуль будет готов.
+// Страховка: если модуль уже поднялся — заливаем сразу.
+if (wasmReady) {
+  uploadLUTtoWASM();
+  uploadMasksToWASM();
+}
+// Страховка от заставки: если Lively не прислал видео — грузим demo1 сами.
+setTimeout(() => {
+  if (!video.src && !isImage) {
+    loadMediaFromPath('demo1.mp4');
+  }
+}, 800);
+
+video.addEventListener('loadeddata', () => { resize(); needRebuild = true; });
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

@@ -1,0 +1,357 @@
+{
+  "Languages": {
+    "ru-RU": {
+      "labelVideo": {
+        "value": "Видео"
+      },
+      "videoSelect": {
+        "text": "Видео"
+      },
+      "playbackSpeed": {
+        "text": "Скорость воспроизведения"
+      },
+      "videoSkip": {
+        "text": "Пропуск кадров видео"
+      },
+      "autoSwitch": {
+        "text": "Автосмена видео"
+      },
+      "autoSwitchInterval": {
+        "text": "Интервал (сек)"
+      },
+      "randomOrder": {
+        "text": "Случайный порядок"
+      },
+      "labelChars": {
+        "value": "Символы"
+      },
+      "fontSize": {
+        "text": "Размер символов"
+      },
+      "charset": {
+        "text": "Набор символов",
+        "items": [
+          "Классика",
+          "Пиксели",
+          "Бинарный",
+          "Блоки",
+          "Геометрия",
+          "Ромбы и звёзды",
+          "Стрелки",
+          "Греческий",
+          "Кириллица",
+          "Руны",
+          "Эльфийские",
+          "Математика",
+          "Мистика",
+          "Шахматы",
+          "Ноты",
+          "Карты",
+          "Катакана",
+          "Кандзи",
+          "Китайский",
+          "Хангыли",
+          "Деванагари",
+          "Арабский",
+          "Брайль",
+          "Рамки",
+          "Дроби",
+          "Валюты",
+          "Зодиак",
+          "Масти",
+          "Геометрия (плотные)",
+          "Плотные стрелки"
+        ]
+      },
+      "customCharset": {
+        "text": "Свой набор (введите символы)"
+      },
+      "charSkip": {
+        "text": "Пропуск кадров символов"
+      },
+      "labelColor": {
+        "value": "Цвет"
+      },
+      "brightness": {
+        "text": "Яркость"
+      },
+      "contrast": {
+        "text": "Контраст"
+      },
+      "saturation": {
+        "text": "Насыщенность"
+      },
+      "whiteLift": {
+        "text": "Подсветка светлого"
+      },
+      "invert": {
+        "text": "Инверсия"
+      },
+      "hueShift": {
+        "text": "Сдвиг оттенка"
+      },
+      "hueSpeed": {
+        "text": "Скорость оттенка"
+      },
+      "labelGlow": {
+        "value": "Свечение"
+      },
+      "glow": {
+        "text": "Свечение"
+      },
+      "blur": {
+        "text": "Размытие"
+      },
+      "edgeGlow": {
+        "text": "Порог свечения"
+      },
+      "edgeGlowIntensity": {
+        "text": "Интенсивность свечения"
+      },
+      "audioGlow": {
+        "text": "Свечение от баса"
+      },
+      "audioGlowSens": {
+        "text": "Чувствительность свечения"
+      },
+      "labelMotion": {
+        "value": "Движение"
+      },
+      "parallax": {
+        "text": "Сила"
+      },
+      "layers": {
+        "text": "Слои глубины"
+      },
+      "persp": {
+        "text": "Перспектива"
+      },
+      "waveAmp": {
+        "text": "Амплитуда волны"
+      },
+      "waveFreq": {
+        "text": "Частота волны"
+      },
+      "breathe": {
+        "text": "Дыхание масштаба"
+      },
+      "breatheSpeed": {
+        "text": "Скорость дыхания"
+      },
+      "labelCursor": {
+        "value": "Курсор"
+      },
+      "cursorRadius": {
+        "text": "Радиус"
+      },
+      "cursorLift": {
+        "text": "Сила поднятия"
+      },
+      "cursorSmooth": {
+        "text": "Плавность"
+      },
+      "trail": {
+        "text": "Хвост курсора"
+      },
+      "trailIntensity": {
+        "text": "Интенсивность хвоста"
+      },
+      "motion": {
+        "text": "Размытие в движении"
+      },
+      "glowMotion": {
+        "text": "Размытие свечения"
+      },
+      "labelParticles": {
+        "value": "Частицы"
+      },
+      "particles": {
+        "text": "Частицы"
+      },
+      "particleStyle": {
+        "text": "Стиль",
+        "items": [
+          "Пыль",
+          "Снег",
+          "Пепел",
+          "Капли",
+          "Звёзды",
+          "Искры",
+          "Электрозаряды",
+          "Метеориты",
+          "Пузыри",
+          "Лепестки"
+        ]
+      },
+      "particleCount": {
+        "text": "Количество"
+      },
+      "particleSize": {
+        "text": "Размер"
+      },
+      "particleDir": {
+        "text": "Направление",
+        "items": [
+          "Вверх",
+          "Вниз",
+          "Влево",
+          "Вправо",
+          "Случайно"
+        ]
+      },
+      "particleSpeed": {
+        "text": "Скорость"
+      },
+      "particleChaos": {
+        "text": "Хаотичность"
+      },
+      "particleAudio": {
+        "text": "Реакция на звук"
+      },
+      "particleAudioStrength": {
+        "text": "Сила реакции"
+      },
+      "particleSmooth": {
+        "text": "Плавность"
+      },
+      "particleParallax": {
+        "text": "Параллакс"
+      },
+      "particleTrail": {
+        "text": "Шлейф"
+      },
+      "particleTrailLength": {
+        "text": "Длина шлейфа"
+      },
+      "particleTrailWidth": {
+        "text": "Толщина шлейфа"
+      },
+      "particleTrailOpacity": {
+        "text": "Прозрачность шлейфа"
+      },
+      "labelAudio": {
+        "value": "Звук"
+      },
+      "audioSize": {
+        "text": "Размер от звука"
+      },
+      "audioSizeSens": {
+        "text": "Чувствительность размера"
+      },
+      "spectrumSize": {
+        "text": "Размер от спектра"
+      },
+      "spectrumSizeSens": {
+        "text": "Чувствительность спектра"
+      },
+      "spectrumBar": {
+        "text": "Спектр-полоса"
+      },
+      "spectrumIntensity": {
+        "text": "Интенсивность спектра"
+      },
+      "cameraShake": {
+        "text": "Тряска камеры"
+      },
+      "cameraShakeSens": {
+        "text": "Чувствительность тряски"
+      },
+      "cameraShakeScale": {
+        "text": "Масштаб тряски"
+      },
+      "cameraShakeSmooth": {
+        "text": "Плавность тряски"
+      },
+      "labelEffects": {
+        "value": "Эффекты"
+      },
+      "vignette": {
+        "text": "Виньетка"
+      },
+      "grain": {
+        "text": "Зерно"
+      },
+      "grainSize": {
+        "text": "Размер зерна"
+      },
+      "scanlines": {
+        "text": "Сканлайны"
+      },
+      "scanlineIntensity": {
+        "text": "Интенсивность сканлайнов"
+      },
+      "glitchIntensity": {
+        "text": "Сила глитча"
+      },
+      "glitchFreq": {
+        "text": "Частота глитча"
+      },
+      "glitchSlice": {
+        "text": "Смещение глитча"
+      },
+      "glitchColor": {
+        "text": "Цветовой глитч"
+      },
+      "labelSystem": {
+        "value": "Система"
+      },
+      "showFps": {
+        "text": "Показывать FPS"
+      },
+      "pauseOnFullscreen": {
+        "text": "Пауза в полноэкранном режиме"
+      },
+      "batterySaver": {
+        "text": "Экономия батареи"
+      },
+      "autostart": {
+        "text": "Автозапуск обоев при старте ОС (инструкция)"
+      },
+      "labelVhs": {
+        "text": "=== VHS-эффект ==="
+      },
+      "vhsStyle": {
+        "text": "Стиль VHS (0=выкл, 1=Classic, 2=Rewind, 3=Chroma, 4=Tracking)"
+      },
+      "vhsIntensity": {
+        "text": "Сила VHS"
+      },
+      "vhsNoise": {
+        "text": "Шум VHS"
+      },
+      "vhsTracking": {
+        "text": "Полосы трекинга"
+      },
+      "vhsChroma": {
+        "text": "Цветовая аберрация"
+      },
+      "labelCrt": {
+        "text": "=== CRT-оптика ==="
+      },
+      "crtCurve": {
+        "text": "Выпуклость (-100 вогнутость, 0 выкл, +100 выпуклость)"
+      },
+      "crtZoom": {
+        "text": "Компенсация обрезки (увеличение)"
+      },
+      "mirrorH": {
+        "text": "Зеркало по горизонтали"
+      },
+      "mirrorV": {
+        "text": "Зеркало по вертикали"
+      },
+      "fpsLimit": {
+        "text": "Лимит FPS"
+      },
+      "labelData": {
+        "value": "Данные"
+      },
+      "btnExport": {
+        "text": "Экспорт настроек"
+      },
+      "importBox": {
+        "text": "Импорт настроек (JSON)"
+      }
+    }
+  }
+}

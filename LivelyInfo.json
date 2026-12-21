@@ -1,0 +1,17 @@
+{
+  "AppVersion": "1.0.0.0",
+  "Title": "Art Studio Wallpaper",
+  "Thumbnail": "thumbnail.jpg",
+  "Preview": "preview.gif",
+  "Desc": "Создайте уникальные живые обои, объединив выбранное видео с ASCII-графикой. В Art Studio Wallpaper есть встроенный визуализатор музыки, который можно применить к вашему видео и стилю ASCII.",
+  "Author": "BADABAK Studio x Yuna & (Ogurchick.dev)",
+  "License": null,
+  "Contact": "https://github.com/BADABAKStudio/art-studio-wallpaper",
+  "Type": 1,
+  "FileName": "lively_wallpaper.html",
+  "Arguments": "--audio --pause-event true",
+  "IsAbsolutePath": false,
+  "Id": null,
+  "Tags": ["ascii", "video", "art", "vhs", "crt"],
+  "Version": 1
+}

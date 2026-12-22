@@ -20,3 +20,7 @@ release/
 # rust build
 ascii-renderer/target/
 
+
+# upload helpers
+_upload*
+

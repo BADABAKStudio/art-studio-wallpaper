@@ -1,3 +1,0 @@
-﻿# Rust WASM source is the build output; linguist counts .rs
-*.rs linguist-language=Rust
-

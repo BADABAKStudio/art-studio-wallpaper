@@ -16,3 +16,7 @@ backup_*/
 
 # release artifacts (uploaded as GitHub Release assets, not committed)
 release/
+
+# rust build
+ascii-renderer/target/
+

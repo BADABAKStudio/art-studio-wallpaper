@@ -1025,7 +1025,7 @@
         "text": "彩度"
       },
       "whiteLift": {
-        "text": "ハイライト持ち上げ"
+        "text": "ハイライトリフト"
       },
       "invert": {
         "text": "反転"
@@ -1181,7 +1181,7 @@
         "text": "シェイク感度"
       },
       "cameraShakeScale": {
-        "text": "シェイクの幅"
+        "text": "シェイクのスケール"
       },
       "cameraShakeSmooth": {
         "text": "シェイクの滑らかさ"
@@ -1345,10 +1345,10 @@
         "text": "Velocidad de tono"
       },
       "labelGlow": {
-        "value": "Brillo"
+        "value": "Resplandor"
       },
       "glow": {
-        "text": "Brillo"
+        "text": "Resplandor"
       },
       "blur": {
         "text": "Desenfoque"
@@ -1602,7 +1602,7 @@
         "text": "Wiedergabegeschwindigkeit"
       },
       "videoSkip": {
-        "text": "Video-Frame-Überspringung"
+        "text": "Video-Frame-Sprung"
       },
       "autoSwitch": {
         "text": "Automatischer Video-Wechsel"
@@ -1626,7 +1626,7 @@
         "text": "Eigener Satz (Zeichen eingeben)"
       },
       "charSkip": {
-        "text": "Zeichen-Frame-Überspringung"
+        "text": "Zeichen-Frame-Sprung"
       },
       "labelColor": {
         "value": "Farbe"
@@ -1695,7 +1695,7 @@
         "text": "Skalierungs-Atmung"
       },
       "breatheSpeed": {
-        "text": "Atemgeschwindigkeit"
+        "text": "Atmungsgeschwindigkeit"
       },
       "labelCursor": {
         "value": "Cursor"
@@ -1851,7 +1851,7 @@
         "text": "=== VHS-Effekt ==="
       },
       "vhsStyle": {
-        "text": "VHS-Stil (0=aus, 1=Klassisch, 2=Spulen, 3=Chroma, 4=Tracking)"
+        "text": "VHS-Stil (0=aus, 1=Klassisch, 2=Zurückspulen, 3=Chroma, 4=Tracking)"
       },
       "vhsIntensity": {
         "text": "VHS-Stärke"
@@ -2153,7 +2153,7 @@
         "text": "Économie de batterie"
       },
       "autostart": {
-        "text": "Démarrage auto au lancement du SO (instructions)"
+        "text": "Démarrage auto au lancement du SE (instructions)"
       },
       "labelVhs": {
         "text": "=== Effet VHS ==="
@@ -2269,10 +2269,10 @@
         "text": "Velocidade do matiz"
       },
       "labelGlow": {
-        "value": "Brilho"
+        "value": "Resplendor"
       },
       "glow": {
-        "text": "Brilho"
+        "text": "Resplendor"
       },
       "blur": {
         "text": "Desfoque"
@@ -2751,7 +2751,7 @@
         "text": "Frequenza glitch"
       },
       "glitchSlice": {
-        "text": "Offset glitch"
+        "text": "Scostamento glitch"
       },
       "glitchColor": {
         "text": "Glitch colore"
@@ -4117,10 +4117,10 @@
         "text": "Velocidade do matiz"
       },
       "labelGlow": {
-        "value": "Brilho"
+        "value": "Resplendor"
       },
       "glow": {
-        "text": "Brilho"
+        "text": "Resplendor"
       },
       "blur": {
         "text": "Desfoque"
@@ -5657,10 +5657,10 @@
         "text": "Velocitat del to"
       },
       "labelGlow": {
-        "value": "Brillantor"
+        "value": "Resplandor"
       },
       "glow": {
-        "text": "Brillantor"
+        "text": "Resplandor"
       },
       "blur": {
         "text": "Desenfocament"
@@ -5953,7 +5953,7 @@
         "text": "Doygunluk"
       },
       "whiteLift": {
-        "text": "Vurgu kaldırma"
+        "text": "Vurgu yükseltme"
       },
       "invert": {
         "text": "Ters çevir"
@@ -6004,7 +6004,7 @@
         "text": "Dalga frekansı"
       },
       "breathe": {
-        "text": "Ölçek nefes"
+        "text": "Ölçek nefesi"
       },
       "breatheSpeed": {
         "text": "Nefes hızı"
@@ -6016,7 +6016,7 @@
         "text": "Yarıçap"
       },
       "cursorLift": {
-        "text": "Kaldırma gücü"
+        "text": "Yükseltme gücü"
       },
       "cursorSmooth": {
         "text": "Pürüzsüzlük"
@@ -6121,10 +6121,10 @@
         "text": "Vinyet"
       },
       "grain": {
-        "text": "Doku"
+        "text": "Gren"
       },
       "grainSize": {
-        "text": "Doku boyutu"
+        "text": "Gren boyutu"
       },
       "scanlines": {
         "text": "Tarama çizgileri"
@@ -6163,7 +6163,7 @@
         "text": "=== VHS efekti ==="
       },
       "vhsStyle": {
-        "text": "VHS stili (0=kapalı, 1=Klasik, 2=Sarma, 3=Chroma, 4=Tracking)"
+        "text": "VHS stili (0=kapalı, 1=Klasik, 2=Sarma, 3=Kroma, 4=Tracking)"
       },
       "vhsIntensity": {
         "text": "VHS gücü"
@@ -11811,10 +11811,10 @@
         "text": "عكس"
       },
       "hueShift": {
-        "text": "إزاحة اللون"
+        "text": "إزاحة الصبغة"
       },
       "hueSpeed": {
-        "text": "سرعة اللون"
+        "text": "سرعة تغير الصبغة"
       },
       "labelGlow": {
         "value": "التوهج"
@@ -11823,7 +11823,7 @@
         "text": "التوهج"
       },
       "blur": {
-        "text": "الضباب"
+        "text": "التمويه"
       },
       "edgeGlow": {
         "text": "عتبة التوهج"
@@ -11880,10 +11880,10 @@
         "text": "شدة الأثر"
       },
       "motion": {
-        "text": "ضباب الحركة"
+        "text": "تمويه الحركة"
       },
       "glowMotion": {
-        "text": "ضباب التوهج"
+        "text": "تمويه التوهج"
       },
       "labelParticles": {
         "value": "الجسيمات"
@@ -11970,7 +11970,7 @@
         "value": "التأثيرات"
       },
       "vignette": {
-        "text": "التعتيم"
+        "text": "الفينييت"
       },
       "grain": {
         "text": "الحبيبات"
@@ -12015,7 +12015,7 @@
         "text": "=== تأثير VHS ==="
       },
       "vhsStyle": {
-        "text": "نمط VHS (0=إيقاف, 1=كلاسيكي, 2=إرجاع, 3=Chroma, 4=تتبع)"
+        "text": "نمط VHS (0=إيقاف, 1=كلاسيكي, 2=إرجاع, 3=الكروما, 4=تتبع)"
       },
       "vhsIntensity": {
         "text": "قوة VHS"
@@ -12060,7 +12060,7 @@
         "text": "Art Studio Wallpaper"
       },
       "appDesc": {
-        "text": "أنشئ خلفيات متحركة فريدة بدمج الفيديو المختار مع رسومات ASCII. يحتوي Art Studio Wallpaper على مصور موسيقى مدمج يمكنك تطبيقه على الفيديو ونمط ASCII الخاص بك."
+        "text": "أنشئ خلفيات متحركة فريدة بدمج الفيديو المختار مع رسومات ASCII. يحتوي Art Studio Wallpaper على أداة تصور موسيقى مدمجة يمكنك تطبيقها على الفيديو ونمط ASCII الخاص بك."
       }
     },
     "fa-IR": {

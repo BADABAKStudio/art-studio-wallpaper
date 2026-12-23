@@ -352,6 +352,2724 @@
       "importBox": {
         "text": "Импорт настроек (JSON)"
       }
+    },
+    "en-US": {
+      "labelVideo": {
+        "value": "Video"
+      },
+      "videoSelect": {
+        "text": "Video"
+      },
+      "playbackSpeed": {
+        "text": "Playback speed"
+      },
+      "videoSkip": {
+        "text": "Video frame skip"
+      },
+      "autoSwitch": {
+        "text": "Auto-switch video"
+      },
+      "autoSwitchInterval": {
+        "text": "Interval (sec)"
+      },
+      "randomOrder": {
+        "text": "Random order"
+      },
+      "labelChars": {
+        "value": "Characters"
+      },
+      "fontSize": {
+        "text": "Character size"
+      },
+      "charset": {
+        "text": "Character set"
+      },
+      "customCharset": {
+        "text": "Custom set (enter characters)"
+      },
+      "charSkip": {
+        "text": "Character frame skip"
+      },
+      "labelColor": {
+        "value": "Color"
+      },
+      "brightness": {
+        "text": "Brightness"
+      },
+      "contrast": {
+        "text": "Contrast"
+      },
+      "saturation": {
+        "text": "Saturation"
+      },
+      "whiteLift": {
+        "text": "Highlight lift"
+      },
+      "invert": {
+        "text": "Invert"
+      },
+      "hueShift": {
+        "text": "Hue shift"
+      },
+      "hueSpeed": {
+        "text": "Hue speed"
+      },
+      "labelGlow": {
+        "value": "Glow"
+      },
+      "glow": {
+        "text": "Glow"
+      },
+      "blur": {
+        "text": "Blur"
+      },
+      "edgeGlow": {
+        "text": "Glow threshold"
+      },
+      "edgeGlowIntensity": {
+        "text": "Glow intensity"
+      },
+      "audioGlow": {
+        "text": "Bass glow"
+      },
+      "audioGlowSens": {
+        "text": "Glow sensitivity"
+      },
+      "labelMotion": {
+        "value": "Motion"
+      },
+      "parallax": {
+        "text": "Strength"
+      },
+      "layers": {
+        "text": "Depth layers"
+      },
+      "persp": {
+        "text": "Perspective"
+      },
+      "waveAmp": {
+        "text": "Wave amplitude"
+      },
+      "waveFreq": {
+        "text": "Wave frequency"
+      },
+      "breathe": {
+        "text": "Scale breathing"
+      },
+      "breatheSpeed": {
+        "text": "Breathing speed"
+      },
+      "labelCursor": {
+        "value": "Cursor"
+      },
+      "cursorRadius": {
+        "text": "Radius"
+      },
+      "cursorLift": {
+        "text": "Lift strength"
+      },
+      "cursorSmooth": {
+        "text": "Smoothness"
+      },
+      "trail": {
+        "text": "Cursor trail"
+      },
+      "trailIntensity": {
+        "text": "Trail intensity"
+      },
+      "motion": {
+        "text": "Motion blur"
+      },
+      "glowMotion": {
+        "text": "Glow blur"
+      },
+      "labelParticles": {
+        "value": "Particles"
+      },
+      "particles": {
+        "text": "Particles"
+      },
+      "particleStyle": {
+        "text": "Style"
+      },
+      "particleCount": {
+        "text": "Count"
+      },
+      "particleSize": {
+        "text": "Size"
+      },
+      "particleDir": {
+        "text": "Direction"
+      },
+      "particleSpeed": {
+        "text": "Speed"
+      },
+      "particleChaos": {
+        "text": "Chaos"
+      },
+      "particleAudio": {
+        "text": "Sound reaction"
+      },
+      "particleAudioStrength": {
+        "text": "Reaction strength"
+      },
+      "particleSmooth": {
+        "text": "Smoothness"
+      },
+      "particleParallax": {
+        "text": "Parallax"
+      },
+      "particleTrail": {
+        "text": "Trail"
+      },
+      "particleTrailLength": {
+        "text": "Trail length"
+      },
+      "particleTrailWidth": {
+        "text": "Trail width"
+      },
+      "particleTrailOpacity": {
+        "text": "Trail opacity"
+      },
+      "labelAudio": {
+        "value": "Sound"
+      },
+      "audioSize": {
+        "text": "Size from sound"
+      },
+      "audioSizeSens": {
+        "text": "Size sensitivity"
+      },
+      "spectrumSize": {
+        "text": "Size from spectrum"
+      },
+      "spectrumSizeSens": {
+        "text": "Spectrum sensitivity"
+      },
+      "spectrumBar": {
+        "text": "Spectrum bar"
+      },
+      "spectrumIntensity": {
+        "text": "Spectrum intensity"
+      },
+      "cameraShake": {
+        "text": "Camera shake"
+      },
+      "cameraShakeSens": {
+        "text": "Shake sensitivity"
+      },
+      "cameraShakeScale": {
+        "text": "Shake scale"
+      },
+      "cameraShakeSmooth": {
+        "text": "Shake smoothness"
+      },
+      "labelEffects": {
+        "value": "Effects"
+      },
+      "vignette": {
+        "text": "Vignette"
+      },
+      "grain": {
+        "text": "Grain"
+      },
+      "grainSize": {
+        "text": "Grain size"
+      },
+      "scanlines": {
+        "text": "Scanlines"
+      },
+      "scanlineIntensity": {
+        "text": "Scanline intensity"
+      },
+      "glitchIntensity": {
+        "text": "Glitch strength"
+      },
+      "glitchFreq": {
+        "text": "Glitch frequency"
+      },
+      "glitchSlice": {
+        "text": "Glitch offset"
+      },
+      "glitchColor": {
+        "text": "Color glitch"
+      },
+      "labelSystem": {
+        "value": "System"
+      },
+      "showFps": {
+        "text": "Show FPS"
+      },
+      "pauseOnFullscreen": {
+        "text": "Pause in fullscreen"
+      },
+      "batterySaver": {
+        "text": "Battery saver"
+      },
+      "autostart": {
+        "text": "Autostart wallpapers at OS startup (instructions)"
+      },
+      "labelVhs": {
+        "text": "=== VHS effect ==="
+      },
+      "vhsStyle": {
+        "text": "VHS style (0=off, 1=Classic, 2=Rewind, 3=Chroma, 4=Tracking)"
+      },
+      "vhsIntensity": {
+        "text": "VHS strength"
+      },
+      "vhsNoise": {
+        "text": "VHS noise"
+      },
+      "vhsTracking": {
+        "text": "Tracking bars"
+      },
+      "vhsChroma": {
+        "text": "Chromatic aberration"
+      },
+      "labelCrt": {
+        "text": "=== CRT optics ==="
+      },
+      "crtCurve": {
+        "text": "Curvature (-100 concave, 0 off, +100 convex)"
+      },
+      "crtZoom": {
+        "text": "Crop compensation (zoom)"
+      },
+      "mirrorH": {
+        "text": "Mirror horizontally"
+      },
+      "mirrorV": {
+        "text": "Mirror vertically"
+      },
+      "fpsLimit": {
+        "text": "FPS limit"
+      },
+      "labelData": {
+        "value": "Data"
+      },
+      "btnExport": {
+        "text": "Export settings"
+      },
+      "importBox": {
+        "text": "Import settings (JSON)"
+      }
+    },
+    "zh-CN": {
+      "labelVideo": {
+        "value": "视频"
+      },
+      "videoSelect": {
+        "text": "视频"
+      },
+      "playbackSpeed": {
+        "text": "播放速度"
+      },
+      "videoSkip": {
+        "text": "视频跳帧"
+      },
+      "autoSwitch": {
+        "text": "自动切换视频"
+      },
+      "autoSwitchInterval": {
+        "text": "间隔（秒）"
+      },
+      "randomOrder": {
+        "text": "随机顺序"
+      },
+      "labelChars": {
+        "value": "字符"
+      },
+      "fontSize": {
+        "text": "字符大小"
+      },
+      "charset": {
+        "text": "字符集"
+      },
+      "customCharset": {
+        "text": "自定义字符（输入字符）"
+      },
+      "charSkip": {
+        "text": "字符跳帧"
+      },
+      "labelColor": {
+        "value": "颜色"
+      },
+      "brightness": {
+        "text": "亮度"
+      },
+      "contrast": {
+        "text": "对比度"
+      },
+      "saturation": {
+        "text": "饱和度"
+      },
+      "whiteLift": {
+        "text": "高光提升"
+      },
+      "invert": {
+        "text": "反色"
+      },
+      "hueShift": {
+        "text": "色调偏移"
+      },
+      "hueSpeed": {
+        "text": "色调速度"
+      },
+      "labelGlow": {
+        "value": "发光"
+      },
+      "glow": {
+        "text": "发光"
+      },
+      "blur": {
+        "text": "模糊"
+      },
+      "edgeGlow": {
+        "text": "发光阈值"
+      },
+      "edgeGlowIntensity": {
+        "text": "发光强度"
+      },
+      "audioGlow": {
+        "text": "低音发光"
+      },
+      "audioGlowSens": {
+        "text": "发光灵敏度"
+      },
+      "labelMotion": {
+        "value": "运动"
+      },
+      "parallax": {
+        "text": "强度"
+      },
+      "layers": {
+        "text": "深度层"
+      },
+      "persp": {
+        "text": "透视"
+      },
+      "waveAmp": {
+        "text": "波幅"
+      },
+      "waveFreq": {
+        "text": "波频"
+      },
+      "breathe": {
+        "text": "缩放呼吸"
+      },
+      "breatheSpeed": {
+        "text": "呼吸速度"
+      },
+      "labelCursor": {
+        "value": "光标"
+      },
+      "cursorRadius": {
+        "text": "半径"
+      },
+      "cursorLift": {
+        "text": "提升强度"
+      },
+      "cursorSmooth": {
+        "text": "平滑度"
+      },
+      "trail": {
+        "text": "光标拖尾"
+      },
+      "trailIntensity": {
+        "text": "拖尾强度"
+      },
+      "motion": {
+        "text": "运动模糊"
+      },
+      "glowMotion": {
+        "text": "发光模糊"
+      },
+      "labelParticles": {
+        "value": "粒子"
+      },
+      "particles": {
+        "text": "粒子"
+      },
+      "particleStyle": {
+        "text": "样式"
+      },
+      "particleCount": {
+        "text": "数量"
+      },
+      "particleSize": {
+        "text": "大小"
+      },
+      "particleDir": {
+        "text": "方向"
+      },
+      "particleSpeed": {
+        "text": "速度"
+      },
+      "particleChaos": {
+        "text": "混乱度"
+      },
+      "particleAudio": {
+        "text": "声音反应"
+      },
+      "particleAudioStrength": {
+        "text": "反应强度"
+      },
+      "particleSmooth": {
+        "text": "平滑度"
+      },
+      "particleParallax": {
+        "text": "视差"
+      },
+      "particleTrail": {
+        "text": "拖尾"
+      },
+      "particleTrailLength": {
+        "text": "拖尾长度"
+      },
+      "particleTrailWidth": {
+        "text": "拖尾宽度"
+      },
+      "particleTrailOpacity": {
+        "text": "拖尾不透明度"
+      },
+      "labelAudio": {
+        "value": "声音"
+      },
+      "audioSize": {
+        "text": "声音驱动大小"
+      },
+      "audioSizeSens": {
+        "text": "大小灵敏度"
+      },
+      "spectrumSize": {
+        "text": "频谱驱动大小"
+      },
+      "spectrumSizeSens": {
+        "text": "频谱灵敏度"
+      },
+      "spectrumBar": {
+        "text": "频谱条"
+      },
+      "spectrumIntensity": {
+        "text": "频谱强度"
+      },
+      "cameraShake": {
+        "text": "镜头抖动"
+      },
+      "cameraShakeSens": {
+        "text": "抖动灵敏度"
+      },
+      "cameraShakeScale": {
+        "text": "抖动幅度"
+      },
+      "cameraShakeSmooth": {
+        "text": "抖动平滑度"
+      },
+      "labelEffects": {
+        "value": "效果"
+      },
+      "vignette": {
+        "text": "暗角"
+      },
+      "grain": {
+        "text": "噪点"
+      },
+      "grainSize": {
+        "text": "噪点大小"
+      },
+      "scanlines": {
+        "text": "扫描线"
+      },
+      "scanlineIntensity": {
+        "text": "扫描线强度"
+      },
+      "glitchIntensity": {
+        "text": "故障强度"
+      },
+      "glitchFreq": {
+        "text": "故障频率"
+      },
+      "glitchSlice": {
+        "text": "故障偏移"
+      },
+      "glitchColor": {
+        "text": "色彩故障"
+      },
+      "labelSystem": {
+        "value": "系统"
+      },
+      "showFps": {
+        "text": "显示 FPS"
+      },
+      "pauseOnFullscreen": {
+        "text": "全屏时暂停"
+      },
+      "batterySaver": {
+        "text": "省电模式"
+      },
+      "autostart": {
+        "text": "开机自动启动壁纸（说明）"
+      },
+      "labelVhs": {
+        "text": "=== VHS 效果 ==="
+      },
+      "vhsStyle": {
+        "text": "VHS 风格（0=关，1=经典，2=倒带，3=色度，4=跟踪）"
+      },
+      "vhsIntensity": {
+        "text": "VHS 强度"
+      },
+      "vhsNoise": {
+        "text": "VHS 噪声"
+      },
+      "vhsTracking": {
+        "text": "跟踪条"
+      },
+      "vhsChroma": {
+        "text": "色差"
+      },
+      "labelCrt": {
+        "text": "=== CRT 光学 ==="
+      },
+      "crtCurve": {
+        "text": "曲率（-100 凹，0 关，+100 凸）"
+      },
+      "crtZoom": {
+        "text": "裁剪补偿（缩放）"
+      },
+      "mirrorH": {
+        "text": "水平镜像"
+      },
+      "mirrorV": {
+        "text": "垂直镜像"
+      },
+      "fpsLimit": {
+        "text": "FPS 限制"
+      },
+      "labelData": {
+        "value": "数据"
+      },
+      "btnExport": {
+        "text": "导出设置"
+      },
+      "importBox": {
+        "text": "导入设置（JSON）"
+      }
+    },
+    "ja-JP": {
+      "labelVideo": {
+        "value": "動画"
+      },
+      "videoSelect": {
+        "text": "動画"
+      },
+      "playbackSpeed": {
+        "text": "再生速度"
+      },
+      "videoSkip": {
+        "text": "動画フレームスキップ"
+      },
+      "autoSwitch": {
+        "text": "動画の自動切替"
+      },
+      "autoSwitchInterval": {
+        "text": "間隔（秒）"
+      },
+      "randomOrder": {
+        "text": "ランダムな順序"
+      },
+      "labelChars": {
+        "value": "文字"
+      },
+      "fontSize": {
+        "text": "文字サイズ"
+      },
+      "charset": {
+        "text": "文字セット"
+      },
+      "customCharset": {
+        "text": "カスタム文字（文字を入力）"
+      },
+      "charSkip": {
+        "text": "文字フレームスキップ"
+      },
+      "labelColor": {
+        "value": "色"
+      },
+      "brightness": {
+        "text": "明るさ"
+      },
+      "contrast": {
+        "text": "コントラスト"
+      },
+      "saturation": {
+        "text": "彩度"
+      },
+      "whiteLift": {
+        "text": "ハイライト持ち上げ"
+      },
+      "invert": {
+        "text": "反転"
+      },
+      "hueShift": {
+        "text": "色相シフト"
+      },
+      "hueSpeed": {
+        "text": "色相速度"
+      },
+      "labelGlow": {
+        "value": "グロー"
+      },
+      "glow": {
+        "text": "グロー"
+      },
+      "blur": {
+        "text": "ぼかし"
+      },
+      "edgeGlow": {
+        "text": "グローしきい倲"
+      },
+      "edgeGlowIntensity": {
+        "text": "グロー強度"
+      },
+      "audioGlow": {
+        "text": "ベースグロー"
+      },
+      "audioGlowSens": {
+        "text": "グロー感度"
+      },
+      "labelMotion": {
+        "value": "モーション"
+      },
+      "parallax": {
+        "text": "強度"
+      },
+      "layers": {
+        "text": "奥行きレイヤー"
+      },
+      "persp": {
+        "text": "遠近法"
+      },
+      "waveAmp": {
+        "text": "波の振幅"
+      },
+      "waveFreq": {
+        "text": "波の周波数"
+      },
+      "breathe": {
+        "text": "スケール呼吸"
+      },
+      "breatheSpeed": {
+        "text": "呼吸速度"
+      },
+      "labelCursor": {
+        "value": "カーソル"
+      },
+      "cursorRadius": {
+        "text": "半径"
+      },
+      "cursorLift": {
+        "text": "持ち上げ強度"
+      },
+      "cursorSmooth": {
+        "text": "滑らかさ"
+      },
+      "trail": {
+        "text": "カーソルの軌跡"
+      },
+      "trailIntensity": {
+        "text": "軌跡の強度"
+      },
+      "motion": {
+        "text": "モーションブラー"
+      },
+      "glowMotion": {
+        "text": "グローのぼかし"
+      },
+      "labelParticles": {
+        "value": "パーティクル"
+      },
+      "particles": {
+        "text": "パーティクル"
+      },
+      "particleStyle": {
+        "text": "スタイル"
+      },
+      "particleCount": {
+        "text": "数"
+      },
+      "particleSize": {
+        "text": "サイズ"
+      },
+      "particleDir": {
+        "text": "方向"
+      },
+      "particleSpeed": {
+        "text": "速度"
+      },
+      "particleChaos": {
+        "text": "カオス"
+      },
+      "particleAudio": {
+        "text": "音の反応"
+      },
+      "particleAudioStrength": {
+        "text": "反応強度"
+      },
+      "particleSmooth": {
+        "text": "滑らかさ"
+      },
+      "particleParallax": {
+        "text": "パララックス"
+      },
+      "particleTrail": {
+        "text": "軌跡"
+      },
+      "particleTrailLength": {
+        "text": "軌跡の長さ"
+      },
+      "particleTrailWidth": {
+        "text": "軌跡の幅"
+      },
+      "particleTrailOpacity": {
+        "text": "軌跡の不透明度"
+      },
+      "labelAudio": {
+        "value": "サウンド"
+      },
+      "audioSize": {
+        "text": "音によるサイズ"
+      },
+      "audioSizeSens": {
+        "text": "サイズ感度"
+      },
+      "spectrumSize": {
+        "text": "スペクトルによるサイズ"
+      },
+      "spectrumSizeSens": {
+        "text": "スペクトル感度"
+      },
+      "spectrumBar": {
+        "text": "スペクトルバー"
+      },
+      "spectrumIntensity": {
+        "text": "スペクトル強度"
+      },
+      "cameraShake": {
+        "text": "カメラシェイク"
+      },
+      "cameraShakeSens": {
+        "text": "シェイク感度"
+      },
+      "cameraShakeScale": {
+        "text": "シェイクの幅"
+      },
+      "cameraShakeSmooth": {
+        "text": "シェイクの滑らかさ"
+      },
+      "labelEffects": {
+        "value": "エフェクト"
+      },
+      "vignette": {
+        "text": "ビネット"
+      },
+      "grain": {
+        "text": "グレイン"
+      },
+      "grainSize": {
+        "text": "グレインサイズ"
+      },
+      "scanlines": {
+        "text": "スキャンライン"
+      },
+      "scanlineIntensity": {
+        "text": "スキャンライン強度"
+      },
+      "glitchIntensity": {
+        "text": "グリッチ強度"
+      },
+      "glitchFreq": {
+        "text": "グリッチ頻度"
+      },
+      "glitchSlice": {
+        "text": "グリッチのずれ"
+      },
+      "glitchColor": {
+        "text": "カラーグリッチ"
+      },
+      "labelSystem": {
+        "value": "システム"
+      },
+      "showFps": {
+        "text": "FPSを表示"
+      },
+      "pauseOnFullscreen": {
+        "text": "全画面で一時停止"
+      },
+      "batterySaver": {
+        "text": "バッテリー節約"
+      },
+      "autostart": {
+        "text": "OS起動時の自動スタート（手順）"
+      },
+      "labelVhs": {
+        "text": "=== VHS エフェクト ==="
+      },
+      "vhsStyle": {
+        "text": "VHSスタイル（0=オフ、1=クラシック、2=巻き戻し、3=クロマ、4=トラッキング）"
+      },
+      "vhsIntensity": {
+        "text": "VHS強度"
+      },
+      "vhsNoise": {
+        "text": "VHSノイズ"
+      },
+      "vhsTracking": {
+        "text": "トラッキングバー"
+      },
+      "vhsChroma": {
+        "text": "色収差"
+      },
+      "labelCrt": {
+        "text": "=== CRT 光学 ==="
+      },
+      "crtCurve": {
+        "text": "曲率（-100 凹、0 オフ、+100 凸）"
+      },
+      "crtZoom": {
+        "text": "トリミング補正（ズーム）"
+      },
+      "mirrorH": {
+        "text": "水平反転"
+      },
+      "mirrorV": {
+        "text": "垂直反転"
+      },
+      "fpsLimit": {
+        "text": "FPS制限"
+      },
+      "labelData": {
+        "value": "データ"
+      },
+      "btnExport": {
+        "text": "設定をエクスポート"
+      },
+      "importBox": {
+        "text": "設定をインポート（JSON）"
+      }
+    },
+    "es-ES": {
+      "labelVideo": {
+        "value": "Vídeo"
+      },
+      "videoSelect": {
+        "text": "Vídeo"
+      },
+      "playbackSpeed": {
+        "text": "Velocidad de reproducción"
+      },
+      "videoSkip": {
+        "text": "Salto de fotogramas de vídeo"
+      },
+      "autoSwitch": {
+        "text": "Cambio automático de vídeo"
+      },
+      "autoSwitchInterval": {
+        "text": "Intervalo (seg)"
+      },
+      "randomOrder": {
+        "text": "Orden aleatorio"
+      },
+      "labelChars": {
+        "value": "Caracteres"
+      },
+      "fontSize": {
+        "text": "Tamaño de caracteres"
+      },
+      "charset": {
+        "text": "Conjunto de caracteres"
+      },
+      "customCharset": {
+        "text": "Conjunto personalizado (escriba caracteres)"
+      },
+      "charSkip": {
+        "text": "Salto de fotogramas de caracteres"
+      },
+      "labelColor": {
+        "value": "Color"
+      },
+      "brightness": {
+        "text": "Brillo"
+      },
+      "contrast": {
+        "text": "Contraste"
+      },
+      "saturation": {
+        "text": "Saturación"
+      },
+      "whiteLift": {
+        "text": "Realce de luces"
+      },
+      "invert": {
+        "text": "Invertir"
+      },
+      "hueShift": {
+        "text": "Desplazamiento de tono"
+      },
+      "hueSpeed": {
+        "text": "Velocidad de tono"
+      },
+      "labelGlow": {
+        "value": "Brillo"
+      },
+      "glow": {
+        "text": "Brillo"
+      },
+      "blur": {
+        "text": "Desenfoque"
+      },
+      "edgeGlow": {
+        "text": "Umbral de brillo"
+      },
+      "edgeGlowIntensity": {
+        "text": "Intensidad de brillo"
+      },
+      "audioGlow": {
+        "text": "Brillo de graves"
+      },
+      "audioGlowSens": {
+        "text": "Sensibilidad de brillo"
+      },
+      "labelMotion": {
+        "value": "Movimiento"
+      },
+      "parallax": {
+        "text": "Intensidad"
+      },
+      "layers": {
+        "text": "Capas de profundidad"
+      },
+      "persp": {
+        "text": "Perspectiva"
+      },
+      "waveAmp": {
+        "text": "Amplitud de onda"
+      },
+      "waveFreq": {
+        "text": "Frecuencia de onda"
+      },
+      "breathe": {
+        "text": "Respiración de escala"
+      },
+      "breatheSpeed": {
+        "text": "Velocidad de respiración"
+      },
+      "labelCursor": {
+        "value": "Cursor"
+      },
+      "cursorRadius": {
+        "text": "Radio"
+      },
+      "cursorLift": {
+        "text": "Fuerza de elevación"
+      },
+      "cursorSmooth": {
+        "text": "Suavidad"
+      },
+      "trail": {
+        "text": "Rastro del cursor"
+      },
+      "trailIntensity": {
+        "text": "Intensidad del rastro"
+      },
+      "motion": {
+        "text": "Desenfoque de movimiento"
+      },
+      "glowMotion": {
+        "text": "Desenfoque de brillo"
+      },
+      "labelParticles": {
+        "value": "Partículas"
+      },
+      "particles": {
+        "text": "Partículas"
+      },
+      "particleStyle": {
+        "text": "Estilo"
+      },
+      "particleCount": {
+        "text": "Cantidad"
+      },
+      "particleSize": {
+        "text": "Tamaño"
+      },
+      "particleDir": {
+        "text": "Dirección"
+      },
+      "particleSpeed": {
+        "text": "Velocidad"
+      },
+      "particleChaos": {
+        "text": "Caos"
+      },
+      "particleAudio": {
+        "text": "Reacción al sonido"
+      },
+      "particleAudioStrength": {
+        "text": "Fuerza de reacción"
+      },
+      "particleSmooth": {
+        "text": "Suavidad"
+      },
+      "particleParallax": {
+        "text": "Paralaje"
+      },
+      "particleTrail": {
+        "text": "Rastro"
+      },
+      "particleTrailLength": {
+        "text": "Longitud del rastro"
+      },
+      "particleTrailWidth": {
+        "text": "Anchura del rastro"
+      },
+      "particleTrailOpacity": {
+        "text": "Opacidad del rastro"
+      },
+      "labelAudio": {
+        "value": "Sonido"
+      },
+      "audioSize": {
+        "text": "Tamaño por sonido"
+      },
+      "audioSizeSens": {
+        "text": "Sensibilidad de tamaño"
+      },
+      "spectrumSize": {
+        "text": "Tamaño por espectro"
+      },
+      "spectrumSizeSens": {
+        "text": "Sensibilidad de espectro"
+      },
+      "spectrumBar": {
+        "text": "Barra de espectro"
+      },
+      "spectrumIntensity": {
+        "text": "Intensidad del espectro"
+      },
+      "cameraShake": {
+        "text": "Sacudida de cámara"
+      },
+      "cameraShakeSens": {
+        "text": "Sensibilidad de sacudida"
+      },
+      "cameraShakeScale": {
+        "text": "Escala de sacudida"
+      },
+      "cameraShakeSmooth": {
+        "text": "Suavidad de sacudida"
+      },
+      "labelEffects": {
+        "value": "Efectos"
+      },
+      "vignette": {
+        "text": "Viñeta"
+      },
+      "grain": {
+        "text": "Grano"
+      },
+      "grainSize": {
+        "text": "Tamaño de grano"
+      },
+      "scanlines": {
+        "text": "Líneas de barrido"
+      },
+      "scanlineIntensity": {
+        "text": "Intensidad de líneas"
+      },
+      "glitchIntensity": {
+        "text": "Intensidad de glitch"
+      },
+      "glitchFreq": {
+        "text": "Frecuencia de glitch"
+      },
+      "glitchSlice": {
+        "text": "Desplazamiento de glitch"
+      },
+      "glitchColor": {
+        "text": "Glitch de color"
+      },
+      "labelSystem": {
+        "value": "Sistema"
+      },
+      "showFps": {
+        "text": "Mostrar FPS"
+      },
+      "pauseOnFullscreen": {
+        "text": "Pausar en pantalla completa"
+      },
+      "batterySaver": {
+        "text": "Ahorro de batería"
+      },
+      "autostart": {
+        "text": "Inicio automático al arrancar el SO (instrucciones)"
+      },
+      "labelVhs": {
+        "text": "=== Efecto VHS ==="
+      },
+      "vhsStyle": {
+        "text": "Estilo VHS (0=off, 1=Clásico, 2=Rebobinar, 3=Croma, 4=Tracking)"
+      },
+      "vhsIntensity": {
+        "text": "Intensidad VHS"
+      },
+      "vhsNoise": {
+        "text": "Ruido VHS"
+      },
+      "vhsTracking": {
+        "text": "Barras de tracking"
+      },
+      "vhsChroma": {
+        "text": "Aberración cromática"
+      },
+      "labelCrt": {
+        "text": "=== Óptica CRT ==="
+      },
+      "crtCurve": {
+        "text": "Curvatura (-100 cóncavo, 0 off, +100 convexo)"
+      },
+      "crtZoom": {
+        "text": "Compensación de recorte (zoom)"
+      },
+      "mirrorH": {
+        "text": "Espejo horizontal"
+      },
+      "mirrorV": {
+        "text": "Espejo vertical"
+      },
+      "fpsLimit": {
+        "text": "Límite de FPS"
+      },
+      "labelData": {
+        "value": "Datos"
+      },
+      "btnExport": {
+        "text": "Exportar ajustes"
+      },
+      "importBox": {
+        "text": "Importar ajustes (JSON)"
+      }
+    },
+    "de-DE": {
+      "labelVideo": {
+        "value": "Video"
+      },
+      "videoSelect": {
+        "text": "Video"
+      },
+      "playbackSpeed": {
+        "text": "Wiedergabegeschwindigkeit"
+      },
+      "videoSkip": {
+        "text": "Video-Frame-Überspringung"
+      },
+      "autoSwitch": {
+        "text": "Automatischer Video-Wechsel"
+      },
+      "autoSwitchInterval": {
+        "text": "Intervall (Sek.)"
+      },
+      "randomOrder": {
+        "text": "Zufällige Reihenfolge"
+      },
+      "labelChars": {
+        "value": "Zeichen"
+      },
+      "fontSize": {
+        "text": "Zeichengröße"
+      },
+      "charset": {
+        "text": "Zeichensatz"
+      },
+      "customCharset": {
+        "text": "Eigener Satz (Zeichen eingeben)"
+      },
+      "charSkip": {
+        "text": "Zeichen-Frame-Überspringung"
+      },
+      "labelColor": {
+        "value": "Farbe"
+      },
+      "brightness": {
+        "text": "Helligkeit"
+      },
+      "contrast": {
+        "text": "Kontrast"
+      },
+      "saturation": {
+        "text": "Sättigung"
+      },
+      "whiteLift": {
+        "text": "Lichter anheben"
+      },
+      "invert": {
+        "text": "Invertieren"
+      },
+      "hueShift": {
+        "text": "Farbtonverschiebung"
+      },
+      "hueSpeed": {
+        "text": "Farbton-Tempo"
+      },
+      "labelGlow": {
+        "value": "Leuchten"
+      },
+      "glow": {
+        "text": "Leuchten"
+      },
+      "blur": {
+        "text": "Unschärfe"
+      },
+      "edgeGlow": {
+        "text": "Leuchten-Schwelle"
+      },
+      "edgeGlowIntensity": {
+        "text": "Leuchten-Intensität"
+      },
+      "audioGlow": {
+        "text": "Bass-Leuchten"
+      },
+      "audioGlowSens": {
+        "text": "Leuchten-Empfindlichkeit"
+      },
+      "labelMotion": {
+        "value": "Bewegung"
+      },
+      "parallax": {
+        "text": "Stärke"
+      },
+      "layers": {
+        "text": "Tiefenebenen"
+      },
+      "persp": {
+        "text": "Perspektive"
+      },
+      "waveAmp": {
+        "text": "Wellenamplitude"
+      },
+      "waveFreq": {
+        "text": "Wellenfrequenz"
+      },
+      "breathe": {
+        "text": "Skalierungs-Atmung"
+      },
+      "breatheSpeed": {
+        "text": "Atemgeschwindigkeit"
+      },
+      "labelCursor": {
+        "value": "Cursor"
+      },
+      "cursorRadius": {
+        "text": "Radius"
+      },
+      "cursorLift": {
+        "text": "Anhebe-Kraft"
+      },
+      "cursorSmooth": {
+        "text": "Gleichmäßigkeit"
+      },
+      "trail": {
+        "text": "Cursor-Spur"
+      },
+      "trailIntensity": {
+        "text": "Spur-Intensität"
+      },
+      "motion": {
+        "text": "Bewegungsunschärfe"
+      },
+      "glowMotion": {
+        "text": "Leuchten-Unschärfe"
+      },
+      "labelParticles": {
+        "value": "Partikel"
+      },
+      "particles": {
+        "text": "Partikel"
+      },
+      "particleStyle": {
+        "text": "Stil"
+      },
+      "particleCount": {
+        "text": "Anzahl"
+      },
+      "particleSize": {
+        "text": "Größe"
+      },
+      "particleDir": {
+        "text": "Richtung"
+      },
+      "particleSpeed": {
+        "text": "Geschwindigkeit"
+      },
+      "particleChaos": {
+        "text": "Chaos"
+      },
+      "particleAudio": {
+        "text": "Klangreaktion"
+      },
+      "particleAudioStrength": {
+        "text": "Reaktionsstärke"
+      },
+      "particleSmooth": {
+        "text": "Gleichmäßigkeit"
+      },
+      "particleParallax": {
+        "text": "Parallaxe"
+      },
+      "particleTrail": {
+        "text": "Spur"
+      },
+      "particleTrailLength": {
+        "text": "Spurlänge"
+      },
+      "particleTrailWidth": {
+        "text": "Spurbreite"
+      },
+      "particleTrailOpacity": {
+        "text": "Spur-Deckkraft"
+      },
+      "labelAudio": {
+        "value": "Klang"
+      },
+      "audioSize": {
+        "text": "Größe durch Klang"
+      },
+      "audioSizeSens": {
+        "text": "Größen-Empfindlichkeit"
+      },
+      "spectrumSize": {
+        "text": "Größe durch Spektrum"
+      },
+      "spectrumSizeSens": {
+        "text": "Spektrum-Empfindlichkeit"
+      },
+      "spectrumBar": {
+        "text": "Spektrum-Balken"
+      },
+      "spectrumIntensity": {
+        "text": "Spektrum-Intensität"
+      },
+      "cameraShake": {
+        "text": "Kamera-Shake"
+      },
+      "cameraShakeSens": {
+        "text": "Shake-Empfindlichkeit"
+      },
+      "cameraShakeScale": {
+        "text": "Shake-Skalierung"
+      },
+      "cameraShakeSmooth": {
+        "text": "Shake-Gleichmäßigkeit"
+      },
+      "labelEffects": {
+        "value": "Effekte"
+      },
+      "vignette": {
+        "text": "Vignette"
+      },
+      "grain": {
+        "text": "Körnung"
+      },
+      "grainSize": {
+        "text": "Körnungsgröße"
+      },
+      "scanlines": {
+        "text": "Scanlines"
+      },
+      "scanlineIntensity": {
+        "text": "Scanline-Intensität"
+      },
+      "glitchIntensity": {
+        "text": "Glitch-Stärke"
+      },
+      "glitchFreq": {
+        "text": "Glitch-Frequenz"
+      },
+      "glitchSlice": {
+        "text": "Glitch-Versatz"
+      },
+      "glitchColor": {
+        "text": "Farb-Glitch"
+      },
+      "labelSystem": {
+        "value": "System"
+      },
+      "showFps": {
+        "text": "FPS anzeigen"
+      },
+      "pauseOnFullscreen": {
+        "text": "Pause bei Vollbild"
+      },
+      "batterySaver": {
+        "text": "Energiesparen"
+      },
+      "autostart": {
+        "text": "Autostart beim Systemstart (Anleitung)"
+      },
+      "labelVhs": {
+        "text": "=== VHS-Effekt ==="
+      },
+      "vhsStyle": {
+        "text": "VHS-Stil (0=aus, 1=Klassisch, 2=Spulen, 3=Chroma, 4=Tracking)"
+      },
+      "vhsIntensity": {
+        "text": "VHS-Stärke"
+      },
+      "vhsNoise": {
+        "text": "VHS-Rauschen"
+      },
+      "vhsTracking": {
+        "text": "Tracking-Balken"
+      },
+      "vhsChroma": {
+        "text": "Chromatische Aberration"
+      },
+      "labelCrt": {
+        "text": "=== CRT-Optik ==="
+      },
+      "crtCurve": {
+        "text": "Krümmung (-100 konkav, 0 aus, +100 konvex)"
+      },
+      "crtZoom": {
+        "text": "Beschnitt-Kompensation (Zoom)"
+      },
+      "mirrorH": {
+        "text": "Horizontal spiegeln"
+      },
+      "mirrorV": {
+        "text": "Vertikal spiegeln"
+      },
+      "fpsLimit": {
+        "text": "FPS-Limit"
+      },
+      "labelData": {
+        "value": "Daten"
+      },
+      "btnExport": {
+        "text": "Einstellungen exportieren"
+      },
+      "importBox": {
+        "text": "Einstellungen importieren (JSON)"
+      }
+    },
+    "fr-FR": {
+      "labelVideo": {
+        "value": "Vidéo"
+      },
+      "videoSelect": {
+        "text": "Vidéo"
+      },
+      "playbackSpeed": {
+        "text": "Vitesse de lecture"
+      },
+      "videoSkip": {
+        "text": "Saut d'images vidéo"
+      },
+      "autoSwitch": {
+        "text": "Changement auto de vidéo"
+      },
+      "autoSwitchInterval": {
+        "text": "Intervalle (s)"
+      },
+      "randomOrder": {
+        "text": "Ordre aléatoire"
+      },
+      "labelChars": {
+        "value": "Caractères"
+      },
+      "fontSize": {
+        "text": "Taille des caractères"
+      },
+      "charset": {
+        "text": "Jeu de caractères"
+      },
+      "customCharset": {
+        "text": "Jeu personnalisé (saisir les caractères)"
+      },
+      "charSkip": {
+        "text": "Saut d'images de caractères"
+      },
+      "labelColor": {
+        "value": "Couleur"
+      },
+      "brightness": {
+        "text": "Luminosité"
+      },
+      "contrast": {
+        "text": "Contraste"
+      },
+      "saturation": {
+        "text": "Saturation"
+      },
+      "whiteLift": {
+        "text": "Rehaussement des hautes lumières"
+      },
+      "invert": {
+        "text": "Inverser"
+      },
+      "hueShift": {
+        "text": "Décalage de teinte"
+      },
+      "hueSpeed": {
+        "text": "Vitesse de teinte"
+      },
+      "labelGlow": {
+        "value": "Lueur"
+      },
+      "glow": {
+        "text": "Lueur"
+      },
+      "blur": {
+        "text": "Flou"
+      },
+      "edgeGlow": {
+        "text": "Seuil de lueur"
+      },
+      "edgeGlowIntensity": {
+        "text": "Intensité de la lueur"
+      },
+      "audioGlow": {
+        "text": "Lueur des basses"
+      },
+      "audioGlowSens": {
+        "text": "Sensibilité de la lueur"
+      },
+      "labelMotion": {
+        "value": "Mouvement"
+      },
+      "parallax": {
+        "text": "Intensité"
+      },
+      "layers": {
+        "text": "Couches de profondeur"
+      },
+      "persp": {
+        "text": "Perspective"
+      },
+      "waveAmp": {
+        "text": "Amplitude de l'onde"
+      },
+      "waveFreq": {
+        "text": "Fréquence de l'onde"
+      },
+      "breathe": {
+        "text": "Respiration d'échelle"
+      },
+      "breatheSpeed": {
+        "text": "Vitesse de respiration"
+      },
+      "labelCursor": {
+        "value": "Curseur"
+      },
+      "cursorRadius": {
+        "text": "Rayon"
+      },
+      "cursorLift": {
+        "text": "Force de soulèvement"
+      },
+      "cursorSmooth": {
+        "text": "Fluidité"
+      },
+      "trail": {
+        "text": "Traînée du curseur"
+      },
+      "trailIntensity": {
+        "text": "Intensité de la traînée"
+      },
+      "motion": {
+        "text": "Flou de mouvement"
+      },
+      "glowMotion": {
+        "text": "Flou de la lueur"
+      },
+      "labelParticles": {
+        "value": "Particules"
+      },
+      "particles": {
+        "text": "Particules"
+      },
+      "particleStyle": {
+        "text": "Style"
+      },
+      "particleCount": {
+        "text": "Nombre"
+      },
+      "particleSize": {
+        "text": "Taille"
+      },
+      "particleDir": {
+        "text": "Direction"
+      },
+      "particleSpeed": {
+        "text": "Vitesse"
+      },
+      "particleChaos": {
+        "text": "Chaos"
+      },
+      "particleAudio": {
+        "text": "Réaction au son"
+      },
+      "particleAudioStrength": {
+        "text": "Force de réaction"
+      },
+      "particleSmooth": {
+        "text": "Fluidité"
+      },
+      "particleParallax": {
+        "text": "Parallaxe"
+      },
+      "particleTrail": {
+        "text": "Traînée"
+      },
+      "particleTrailLength": {
+        "text": "Longueur de la traînée"
+      },
+      "particleTrailWidth": {
+        "text": "Largeur de la traînée"
+      },
+      "particleTrailOpacity": {
+        "text": "Opacité de la traînée"
+      },
+      "labelAudio": {
+        "value": "Son"
+      },
+      "audioSize": {
+        "text": "Taille selon le son"
+      },
+      "audioSizeSens": {
+        "text": "Sensibilité de taille"
+      },
+      "spectrumSize": {
+        "text": "Taille selon le spectre"
+      },
+      "spectrumSizeSens": {
+        "text": "Sensibilité du spectre"
+      },
+      "spectrumBar": {
+        "text": "Barre de spectre"
+      },
+      "spectrumIntensity": {
+        "text": "Intensité du spectre"
+      },
+      "cameraShake": {
+        "text": "Tremblement de caméra"
+      },
+      "cameraShakeSens": {
+        "text": "Sensibilité du tremblement"
+      },
+      "cameraShakeScale": {
+        "text": "Amplitude du tremblement"
+      },
+      "cameraShakeSmooth": {
+        "text": "Fluidité du tremblement"
+      },
+      "labelEffects": {
+        "value": "Effets"
+      },
+      "vignette": {
+        "text": "Vignettage"
+      },
+      "grain": {
+        "text": "Grain"
+      },
+      "grainSize": {
+        "text": "Taille du grain"
+      },
+      "scanlines": {
+        "text": "Lignes de balayage"
+      },
+      "scanlineIntensity": {
+        "text": "Intensité des lignes"
+      },
+      "glitchIntensity": {
+        "text": "Intensité du glitch"
+      },
+      "glitchFreq": {
+        "text": "Fréquence du glitch"
+      },
+      "glitchSlice": {
+        "text": "Décalage du glitch"
+      },
+      "glitchColor": {
+        "text": "Glitch de couleur"
+      },
+      "labelSystem": {
+        "value": "Système"
+      },
+      "showFps": {
+        "text": "Afficher les FPS"
+      },
+      "pauseOnFullscreen": {
+        "text": "Pause en plein écran"
+      },
+      "batterySaver": {
+        "text": "Économie de batterie"
+      },
+      "autostart": {
+        "text": "Démarrage auto au lancement du SO (instructions)"
+      },
+      "labelVhs": {
+        "text": "=== Effet VHS ==="
+      },
+      "vhsStyle": {
+        "text": "Style VHS (0=off, 1=Classique, 2=Rembobinage, 3=Chroma, 4=Tracking)"
+      },
+      "vhsIntensity": {
+        "text": "Intensité VHS"
+      },
+      "vhsNoise": {
+        "text": "Bruit VHS"
+      },
+      "vhsTracking": {
+        "text": "Barres de tracking"
+      },
+      "vhsChroma": {
+        "text": "Aberration chromatique"
+      },
+      "labelCrt": {
+        "text": "=== Optique CRT ==="
+      },
+      "crtCurve": {
+        "text": "Courbure (-100 concave, 0 off, +100 convexe)"
+      },
+      "crtZoom": {
+        "text": "Compensation de recadrage (zoom)"
+      },
+      "mirrorH": {
+        "text": "Miroir horizontal"
+      },
+      "mirrorV": {
+        "text": "Miroir vertical"
+      },
+      "fpsLimit": {
+        "text": "Limite de FPS"
+      },
+      "labelData": {
+        "value": "Données"
+      },
+      "btnExport": {
+        "text": "Exporter les réglages"
+      },
+      "importBox": {
+        "text": "Importer les réglages (JSON)"
+      }
+    },
+    "pt-BR": {
+      "labelVideo": {
+        "value": "Vídeo"
+      },
+      "videoSelect": {
+        "text": "Vídeo"
+      },
+      "playbackSpeed": {
+        "text": "Velocidade de reprodução"
+      },
+      "videoSkip": {
+        "text": "Pulo de quadros de vídeo"
+      },
+      "autoSwitch": {
+        "text": "Troca automática de vídeo"
+      },
+      "autoSwitchInterval": {
+        "text": "Intervalo (s)"
+      },
+      "randomOrder": {
+        "text": "Ordem aleatória"
+      },
+      "labelChars": {
+        "value": "Caracteres"
+      },
+      "fontSize": {
+        "text": "Tamanho dos caracteres"
+      },
+      "charset": {
+        "text": "Conjunto de caracteres"
+      },
+      "customCharset": {
+        "text": "Conjunto personalizado (digite os caracteres)"
+      },
+      "charSkip": {
+        "text": "Pulo de quadros de caracteres"
+      },
+      "labelColor": {
+        "value": "Cor"
+      },
+      "brightness": {
+        "text": "Brilho"
+      },
+      "contrast": {
+        "text": "Contraste"
+      },
+      "saturation": {
+        "text": "Saturação"
+      },
+      "whiteLift": {
+        "text": "Realce de luzes"
+      },
+      "invert": {
+        "text": "Inverter"
+      },
+      "hueShift": {
+        "text": "Deslocamento de matiz"
+      },
+      "hueSpeed": {
+        "text": "Velocidade do matiz"
+      },
+      "labelGlow": {
+        "value": "Brilho"
+      },
+      "glow": {
+        "text": "Brilho"
+      },
+      "blur": {
+        "text": "Desfoque"
+      },
+      "edgeGlow": {
+        "text": "Limiar de brilho"
+      },
+      "edgeGlowIntensity": {
+        "text": "Intensidade do brilho"
+      },
+      "audioGlow": {
+        "text": "Brilho de graves"
+      },
+      "audioGlowSens": {
+        "text": "Sensibilidade do brilho"
+      },
+      "labelMotion": {
+        "value": "Movimento"
+      },
+      "parallax": {
+        "text": "Intensidade"
+      },
+      "layers": {
+        "text": "Camadas de profundidade"
+      },
+      "persp": {
+        "text": "Perspectiva"
+      },
+      "waveAmp": {
+        "text": "Amplitude da onda"
+      },
+      "waveFreq": {
+        "text": "Frequência da onda"
+      },
+      "breathe": {
+        "text": "Respiração de escala"
+      },
+      "breatheSpeed": {
+        "text": "Velocidade da respiração"
+      },
+      "labelCursor": {
+        "value": "Cursor"
+      },
+      "cursorRadius": {
+        "text": "Raio"
+      },
+      "cursorLift": {
+        "text": "Força de elevação"
+      },
+      "cursorSmooth": {
+        "text": "Suavidade"
+      },
+      "trail": {
+        "text": "Rastro do cursor"
+      },
+      "trailIntensity": {
+        "text": "Intensidade do rastro"
+      },
+      "motion": {
+        "text": "Desfoque de movimento"
+      },
+      "glowMotion": {
+        "text": "Desfoque do brilho"
+      },
+      "labelParticles": {
+        "value": "Partículas"
+      },
+      "particles": {
+        "text": "Partículas"
+      },
+      "particleStyle": {
+        "text": "Estilo"
+      },
+      "particleCount": {
+        "text": "Quantidade"
+      },
+      "particleSize": {
+        "text": "Tamanho"
+      },
+      "particleDir": {
+        "text": "Direção"
+      },
+      "particleSpeed": {
+        "text": "Velocidade"
+      },
+      "particleChaos": {
+        "text": "Caos"
+      },
+      "particleAudio": {
+        "text": "Reação ao som"
+      },
+      "particleAudioStrength": {
+        "text": "Força da reação"
+      },
+      "particleSmooth": {
+        "text": "Suavidade"
+      },
+      "particleParallax": {
+        "text": "Paralaxe"
+      },
+      "particleTrail": {
+        "text": "Rastro"
+      },
+      "particleTrailLength": {
+        "text": "Comprimento do rastro"
+      },
+      "particleTrailWidth": {
+        "text": "Largura do rastro"
+      },
+      "particleTrailOpacity": {
+        "text": "Opacidade do rastro"
+      },
+      "labelAudio": {
+        "value": "Som"
+      },
+      "audioSize": {
+        "text": "Tamanho pelo som"
+      },
+      "audioSizeSens": {
+        "text": "Sensibilidade de tamanho"
+      },
+      "spectrumSize": {
+        "text": "Tamanho pelo espectro"
+      },
+      "spectrumSizeSens": {
+        "text": "Sensibilidade do espectro"
+      },
+      "spectrumBar": {
+        "text": "Barra de espectro"
+      },
+      "spectrumIntensity": {
+        "text": "Intensidade do espectro"
+      },
+      "cameraShake": {
+        "text": "Tremor de câmera"
+      },
+      "cameraShakeSens": {
+        "text": "Sensibilidade do tremor"
+      },
+      "cameraShakeScale": {
+        "text": "Escala do tremor"
+      },
+      "cameraShakeSmooth": {
+        "text": "Suavidade do tremor"
+      },
+      "labelEffects": {
+        "value": "Efeitos"
+      },
+      "vignette": {
+        "text": "Vinheta"
+      },
+      "grain": {
+        "text": "Grão"
+      },
+      "grainSize": {
+        "text": "Tamanho do grão"
+      },
+      "scanlines": {
+        "text": "Linhas de varredura"
+      },
+      "scanlineIntensity": {
+        "text": "Intensidade das linhas"
+      },
+      "glitchIntensity": {
+        "text": "Força do glitch"
+      },
+      "glitchFreq": {
+        "text": "Frequência do glitch"
+      },
+      "glitchSlice": {
+        "text": "Deslocamento do glitch"
+      },
+      "glitchColor": {
+        "text": "Glitch de cor"
+      },
+      "labelSystem": {
+        "value": "Sistema"
+      },
+      "showFps": {
+        "text": "Mostrar FPS"
+      },
+      "pauseOnFullscreen": {
+        "text": "Pausar em tela cheia"
+      },
+      "batterySaver": {
+        "text": "Economia de bateria"
+      },
+      "autostart": {
+        "text": "Início automático ao iniciar o SO (instruções)"
+      },
+      "labelVhs": {
+        "text": "=== Efeito VHS ==="
+      },
+      "vhsStyle": {
+        "text": "Estilo VHS (0=desligado, 1=Clássico, 2=Rebobinar, 3=Croma, 4=Tracking)"
+      },
+      "vhsIntensity": {
+        "text": "Força VHS"
+      },
+      "vhsNoise": {
+        "text": "Ruído VHS"
+      },
+      "vhsTracking": {
+        "text": "Barras de tracking"
+      },
+      "vhsChroma": {
+        "text": "Aberração cromática"
+      },
+      "labelCrt": {
+        "text": "=== Óptica CRT ==="
+      },
+      "crtCurve": {
+        "text": "Curvatura (-100 côncavo, 0 desligado, +100 convexo)"
+      },
+      "crtZoom": {
+        "text": "Compensação de recorte (zoom)"
+      },
+      "mirrorH": {
+        "text": "Espelho horizontal"
+      },
+      "mirrorV": {
+        "text": "Espelho vertical"
+      },
+      "fpsLimit": {
+        "text": "Limite de FPS"
+      },
+      "labelData": {
+        "value": "Dados"
+      },
+      "btnExport": {
+        "text": "Exportar configurações"
+      },
+      "importBox": {
+        "text": "Importar configurações (JSON)"
+      }
+    },
+    "it-IT": {
+      "labelVideo": {
+        "value": "Video"
+      },
+      "videoSelect": {
+        "text": "Video"
+      },
+      "playbackSpeed": {
+        "text": "Velocità di riproduzione"
+      },
+      "videoSkip": {
+        "text": "Salto fotogrammi video"
+      },
+      "autoSwitch": {
+        "text": "Cambio automatico video"
+      },
+      "autoSwitchInterval": {
+        "text": "Intervallo (s)"
+      },
+      "randomOrder": {
+        "text": "Ordine casuale"
+      },
+      "labelChars": {
+        "value": "Caratteri"
+      },
+      "fontSize": {
+        "text": "Dimensione caratteri"
+      },
+      "charset": {
+        "text": "Set di caratteri"
+      },
+      "customCharset": {
+        "text": "Set personalizzato (inserisci caratteri)"
+      },
+      "charSkip": {
+        "text": "Salto fotogrammi caratteri"
+      },
+      "labelColor": {
+        "value": "Colore"
+      },
+      "brightness": {
+        "text": "Luminosità"
+      },
+      "contrast": {
+        "text": "Contrasto"
+      },
+      "saturation": {
+        "text": "Saturazione"
+      },
+      "whiteLift": {
+        "text": "Sollevamento luci"
+      },
+      "invert": {
+        "text": "Inverti"
+      },
+      "hueShift": {
+        "text": "Spostamento tonalità"
+      },
+      "hueSpeed": {
+        "text": "Velocità tonalità"
+      },
+      "labelGlow": {
+        "value": "Bagliore"
+      },
+      "glow": {
+        "text": "Bagliore"
+      },
+      "blur": {
+        "text": "Sfocatura"
+      },
+      "edgeGlow": {
+        "text": "Soglia bagliore"
+      },
+      "edgeGlowIntensity": {
+        "text": "Intensità bagliore"
+      },
+      "audioGlow": {
+        "text": "Bagliore bassi"
+      },
+      "audioGlowSens": {
+        "text": "Sensibilità bagliore"
+      },
+      "labelMotion": {
+        "value": "Movimento"
+      },
+      "parallax": {
+        "text": "Intensità"
+      },
+      "layers": {
+        "text": "Livelli di profondità"
+      },
+      "persp": {
+        "text": "Prospettiva"
+      },
+      "waveAmp": {
+        "text": "Ampiezza onda"
+      },
+      "waveFreq": {
+        "text": "Frequenza onda"
+      },
+      "breathe": {
+        "text": "Respiro di scala"
+      },
+      "breatheSpeed": {
+        "text": "Velocità respiro"
+      },
+      "labelCursor": {
+        "value": "Cursore"
+      },
+      "cursorRadius": {
+        "text": "Raggio"
+      },
+      "cursorLift": {
+        "text": "Forza di sollevamento"
+      },
+      "cursorSmooth": {
+        "text": "Fluidità"
+      },
+      "trail": {
+        "text": "Scia del cursore"
+      },
+      "trailIntensity": {
+        "text": "Intensità scia"
+      },
+      "motion": {
+        "text": "Sfocatura movimento"
+      },
+      "glowMotion": {
+        "text": "Sfocatura bagliore"
+      },
+      "labelParticles": {
+        "value": "Particelle"
+      },
+      "particles": {
+        "text": "Particelle"
+      },
+      "particleStyle": {
+        "text": "Stile"
+      },
+      "particleCount": {
+        "text": "Quantità"
+      },
+      "particleSize": {
+        "text": "Dimensione"
+      },
+      "particleDir": {
+        "text": "Direzione"
+      },
+      "particleSpeed": {
+        "text": "Velocità"
+      },
+      "particleChaos": {
+        "text": "Caos"
+      },
+      "particleAudio": {
+        "text": "Reazione al suono"
+      },
+      "particleAudioStrength": {
+        "text": "Forza di reazione"
+      },
+      "particleSmooth": {
+        "text": "Fluidità"
+      },
+      "particleParallax": {
+        "text": "Parallasse"
+      },
+      "particleTrail": {
+        "text": "Scia"
+      },
+      "particleTrailLength": {
+        "text": "Lunghezza scia"
+      },
+      "particleTrailWidth": {
+        "text": "Larghezza scia"
+      },
+      "particleTrailOpacity": {
+        "text": "Opacità scia"
+      },
+      "labelAudio": {
+        "value": "Suono"
+      },
+      "audioSize": {
+        "text": "Dimensione dal suono"
+      },
+      "audioSizeSens": {
+        "text": "Sensibilità dimensione"
+      },
+      "spectrumSize": {
+        "text": "Dimensione dallo spettro"
+      },
+      "spectrumSizeSens": {
+        "text": "Sensibilità spettro"
+      },
+      "spectrumBar": {
+        "text": "Barra spettro"
+      },
+      "spectrumIntensity": {
+        "text": "Intensità spettro"
+      },
+      "cameraShake": {
+        "text": "Scossa camera"
+      },
+      "cameraShakeSens": {
+        "text": "Sensibilità scossa"
+      },
+      "cameraShakeScale": {
+        "text": "Ampiezza scossa"
+      },
+      "cameraShakeSmooth": {
+        "text": "Fluidità scossa"
+      },
+      "labelEffects": {
+        "value": "Effetti"
+      },
+      "vignette": {
+        "text": "Vignettatura"
+      },
+      "grain": {
+        "text": "Grana"
+      },
+      "grainSize": {
+        "text": "Dimensione grana"
+      },
+      "scanlines": {
+        "text": "Linee di scansione"
+      },
+      "scanlineIntensity": {
+        "text": "Intensità linee"
+      },
+      "glitchIntensity": {
+        "text": "Intensità glitch"
+      },
+      "glitchFreq": {
+        "text": "Frequenza glitch"
+      },
+      "glitchSlice": {
+        "text": "Offset glitch"
+      },
+      "glitchColor": {
+        "text": "Glitch colore"
+      },
+      "labelSystem": {
+        "value": "Sistema"
+      },
+      "showFps": {
+        "text": "Mostra FPS"
+      },
+      "pauseOnFullscreen": {
+        "text": "Pausa a schermo intero"
+      },
+      "batterySaver": {
+        "text": "Risparmio batteria"
+      },
+      "autostart": {
+        "text": "Avvio automatico all'avvio del SO (istruzioni)"
+      },
+      "labelVhs": {
+        "text": "=== Effetto VHS ==="
+      },
+      "vhsStyle": {
+        "text": "Stile VHS (0=off, 1=Classico, 2=Riavvolgi, 3=Croma, 4=Tracking)"
+      },
+      "vhsIntensity": {
+        "text": "Intensità VHS"
+      },
+      "vhsNoise": {
+        "text": "Rumore VHS"
+      },
+      "vhsTracking": {
+        "text": "Barre di tracking"
+      },
+      "vhsChroma": {
+        "text": "Aberrazione cromatica"
+      },
+      "labelCrt": {
+        "text": "=== Ottica CRT ==="
+      },
+      "crtCurve": {
+        "text": "Curvatura (-100 concavo, 0 off, +100 convesso)"
+      },
+      "crtZoom": {
+        "text": "Compensazione ritaglio (zoom)"
+      },
+      "mirrorH": {
+        "text": "Specchio orizzontale"
+      },
+      "mirrorV": {
+        "text": "Specchio verticale"
+      },
+      "fpsLimit": {
+        "text": "Limite FPS"
+      },
+      "labelData": {
+        "value": "Dati"
+      },
+      "btnExport": {
+        "text": "Esporta impostazioni"
+      },
+      "importBox": {
+        "text": "Importa impostazioni (JSON)"
+      }
+    },
+    "ko-KR": {
+      "labelVideo": {
+        "value": "동영상"
+      },
+      "videoSelect": {
+        "text": "동영상"
+      },
+      "playbackSpeed": {
+        "text": "재생 속도"
+      },
+      "videoSkip": {
+        "text": "동영상 프레임 건너뛰기"
+      },
+      "autoSwitch": {
+        "text": "동영상 자동 전환"
+      },
+      "autoSwitchInterval": {
+        "text": "간격 (초)"
+      },
+      "randomOrder": {
+        "text": "무작위 순서"
+      },
+      "labelChars": {
+        "value": "문자"
+      },
+      "fontSize": {
+        "text": "문자 크기"
+      },
+      "charset": {
+        "text": "문자 세트"
+      },
+      "customCharset": {
+        "text": "사용자 지정 세트 (문자 입력)"
+      },
+      "charSkip": {
+        "text": "문자 프레임 건너뛰기"
+      },
+      "labelColor": {
+        "value": "색상"
+      },
+      "brightness": {
+        "text": "밝기"
+      },
+      "contrast": {
+        "text": "대비"
+      },
+      "saturation": {
+        "text": "채도"
+      },
+      "whiteLift": {
+        "text": "하이라이트 보정"
+      },
+      "invert": {
+        "text": "반전"
+      },
+      "hueShift": {
+        "text": "색조 이동"
+      },
+      "hueSpeed": {
+        "text": "색조 속도"
+      },
+      "labelGlow": {
+        "value": "발광"
+      },
+      "glow": {
+        "text": "발광"
+      },
+      "blur": {
+        "text": "블러"
+      },
+      "edgeGlow": {
+        "text": "발광 임계값"
+      },
+      "edgeGlowIntensity": {
+        "text": "발광 강도"
+      },
+      "audioGlow": {
+        "text": "저음 발광"
+      },
+      "audioGlowSens": {
+        "text": "발광 민감도"
+      },
+      "labelMotion": {
+        "value": "모션"
+      },
+      "parallax": {
+        "text": "강도"
+      },
+      "layers": {
+        "text": "깊이 레이어"
+      },
+      "persp": {
+        "text": "원근감"
+      },
+      "waveAmp": {
+        "text": "파동 진폭"
+      },
+      "waveFreq": {
+        "text": "파동 주파수"
+      },
+      "breathe": {
+        "text": "크기 호흡"
+      },
+      "breatheSpeed": {
+        "text": "호흡 속도"
+      },
+      "labelCursor": {
+        "value": "커서"
+      },
+      "cursorRadius": {
+        "text": "반경"
+      },
+      "cursorLift": {
+        "text": "들림 강도"
+      },
+      "cursorSmooth": {
+        "text": "부드러움"
+      },
+      "trail": {
+        "text": "커서 잔상"
+      },
+      "trailIntensity": {
+        "text": "잔상 강도"
+      },
+      "motion": {
+        "text": "모션 블러"
+      },
+      "glowMotion": {
+        "text": "발광 블러"
+      },
+      "labelParticles": {
+        "value": "파티클"
+      },
+      "particles": {
+        "text": "파티클"
+      },
+      "particleStyle": {
+        "text": "스타일"
+      },
+      "particleCount": {
+        "text": "개수"
+      },
+      "particleSize": {
+        "text": "크기"
+      },
+      "particleDir": {
+        "text": "방향"
+      },
+      "particleSpeed": {
+        "text": "속도"
+      },
+      "particleChaos": {
+        "text": "카오스"
+      },
+      "particleAudio": {
+        "text": "소리 반응"
+      },
+      "particleAudioStrength": {
+        "text": "반응 강도"
+      },
+      "particleSmooth": {
+        "text": "부드러움"
+      },
+      "particleParallax": {
+        "text": "패럴랙스"
+      },
+      "particleTrail": {
+        "text": "잔상"
+      },
+      "particleTrailLength": {
+        "text": "잔상 길이"
+      },
+      "particleTrailWidth": {
+        "text": "잔상 두께"
+      },
+      "particleTrailOpacity": {
+        "text": "잔상 불투명도"
+      },
+      "labelAudio": {
+        "value": "소리"
+      },
+      "audioSize": {
+        "text": "소리에 따른 크기"
+      },
+      "audioSizeSens": {
+        "text": "크기 민감도"
+      },
+      "spectrumSize": {
+        "text": "스펙트럼에 따른 크기"
+      },
+      "spectrumSizeSens": {
+        "text": "스펙트럼 민감도"
+      },
+      "spectrumBar": {
+        "text": "스펙트럼 바"
+      },
+      "spectrumIntensity": {
+        "text": "스펙트럼 강도"
+      },
+      "cameraShake": {
+        "text": "카메라 흔들림"
+      },
+      "cameraShakeSens": {
+        "text": "흔들림 민감도"
+      },
+      "cameraShakeScale": {
+        "text": "흔들림 크기"
+      },
+      "cameraShakeSmooth": {
+        "text": "흔들림 부드러움"
+      },
+      "labelEffects": {
+        "value": "효과"
+      },
+      "vignette": {
+        "text": "비네트"
+      },
+      "grain": {
+        "text": "그레인"
+      },
+      "grainSize": {
+        "text": "그레인 크기"
+      },
+      "scanlines": {
+        "text": "스캔라인"
+      },
+      "scanlineIntensity": {
+        "text": "스캔라인 강도"
+      },
+      "glitchIntensity": {
+        "text": "글리치 강도"
+      },
+      "glitchFreq": {
+        "text": "글리치 빈도"
+      },
+      "glitchSlice": {
+        "text": "글리치 오프셋"
+      },
+      "glitchColor": {
+        "text": "색상 글리치"
+      },
+      "labelSystem": {
+        "value": "시스템"
+      },
+      "showFps": {
+        "text": "FPS 표시"
+      },
+      "pauseOnFullscreen": {
+        "text": "전체화면에서 일시정지"
+      },
+      "batterySaver": {
+        "text": "배터리 절약"
+      },
+      "autostart": {
+        "text": "OS 시작 시 자동 실행 (안내)"
+      },
+      "labelVhs": {
+        "text": "=== VHS 효과 ==="
+      },
+      "vhsStyle": {
+        "text": "VHS 스타일 (0=꺼짐, 1=클래식, 2=되감기, 3=크로마, 4=트래킹)"
+      },
+      "vhsIntensity": {
+        "text": "VHS 강도"
+      },
+      "vhsNoise": {
+        "text": "VHS 노이즈"
+      },
+      "vhsTracking": {
+        "text": "트래킹 바"
+      },
+      "vhsChroma": {
+        "text": "색수차"
+      },
+      "labelCrt": {
+        "text": "=== CRT 광학 ==="
+      },
+      "crtCurve": {
+        "text": "곡률 (-100 오목, 0 꺼짐, +100 볼록)"
+      },
+      "crtZoom": {
+        "text": "크롭 보정 (확대)"
+      },
+      "mirrorH": {
+        "text": "가로 뒤집기"
+      },
+      "mirrorV": {
+        "text": "세로 뒤집기"
+      },
+      "fpsLimit": {
+        "text": "FPS 제한"
+      },
+      "labelData": {
+        "value": "데이터"
+      },
+      "btnExport": {
+        "text": "설정 내보내기"
+      },
+      "importBox": {
+        "text": "설정 가져오기 (JSON)"
+      }
     }
   }
 }

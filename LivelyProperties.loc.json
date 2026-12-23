@@ -3699,7 +3699,7 @@
         "text": "=== Ефект VHS ==="
       },
       "vhsStyle": {
-        "text": "Стиль VHS (0=вимк, 1=Classic, 2=Rewind, 3=Chroma, 4=Tracking)"
+        "text": "Стиль VHS (0=вимк, 1=Класичний, 2=Перемотка, 3=Chroma, 4=Трекінг)"
       },
       "vhsIntensity": {
         "text": "Сила VHS"
@@ -3899,7 +3899,7 @@
         "text": "Prędkość"
       },
       "particleChaos": {
-        "text": "Chaos"
+        "text": "Nieład"
       },
       "particleAudio": {
         "text": "Reakcja na dźwięk"
@@ -9045,10 +9045,10 @@
         "text": "Velocidade do ton"
       },
       "labelGlow": {
-        "value": "Brillo"
+        "value": "Resplandor"
       },
       "glow": {
-        "text": "Brillo"
+        "text": "Resplandor"
       },
       "blur": {
         "text": "Desenfoque"
@@ -13055,7 +13055,7 @@
         "text": "Cahaya"
       },
       "blur": {
-        "text": "Blur"
+        "text": "Buram"
       },
       "edgeGlow": {
         "text": "Ambang cahaya"
@@ -13112,10 +13112,10 @@
         "text": "Intensitas jejak"
       },
       "motion": {
-        "text": "Motion blur"
+        "text": "Gerak buram"
       },
       "glowMotion": {
-        "text": "Cahaya blur"
+        "text": "Cahaya buram"
       },
       "labelParticles": {
         "value": "Partikel"

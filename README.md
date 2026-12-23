@@ -72,7 +72,7 @@ The settings panel is translated into **46 languages**. The language switches vi
 
 ## Requirements
 
-- **Windows 10/11** (other OS are not supported)
+- **Windows 10/11** (other OSes are not supported)
 - Lively Wallpaper 2.x
 - A GPU with WebGL support (for GPU rendering; there is a CPU fallback)
 

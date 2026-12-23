@@ -21,7 +21,7 @@
 - **Efecto VHS** — 4 estilos (Clásico, Rebobinar, Croma, Tracking) con ajustes de ruido, barras de tracking y aberración cromática
 - **Óptica CRT** — distorsión de curvatura como en los televisores antiguos, con compensación de recorte (convexo/cóncavo, zoom manual)
 - **Reactividad musical** — visualizador de música: tamaño de símbolo desde el espectro, brillo desde los graves, sacudida de cámara en los picos
-- **Muchas opciones** — brillo, contraste, saturación, inversión, brillo, grano, líneas de barrido, glitch, ondas, paralaje, cursor y más
+- **Muchas opciones** — brillo, contraste, saturación, inversión, resplandor, grano, líneas de barrido, glitch, ondas, paralaje, cursor y más
 - **Salto de fotogramas** — separado para símbolos y vídeo, para adaptarse a su hardware
 - **Ahorro de batería** y límite de FPS
 - **Autoguardado de ajustes** — los ajustes están vinculados a la instancia del fondo y sobreviven a los reinicios
@@ -58,7 +58,7 @@ Clic derecho en el fondo → **«Personalizar»** abre el panel de ajustes. Secc
 | Vídeo | selección de vídeo, velocidad, espejo, salto de fotogramas |
 | Caracteres | tamaño, conjunto de caracteres, salto de fotogramas de caracteres |
 | Color | brillo, contraste, saturación, inversión, desplazamiento de tono |
-| Brillo | brillo, desenfoque, brillo de bordes, viñeta, grano, líneas de barrido |
+| Resplandor | resplandor, desenfoque, brillo de bordes, viñeta, grano, líneas de barrido |
 | Movimiento | paralaje, perspectiva, ondas, respiración, desenfoque de movimiento |
 | Sonido | reacción de graves, espectro, tamaño de símbolo, sacudida de cámara |
 | VHS | estilo, intensidad, ruido, barras de tracking, aberración cromática |

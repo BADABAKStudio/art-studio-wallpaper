@@ -19,12 +19,12 @@
 - **30 conjuntos de caracteres (RAMPS)** — de pontos finos a blocos densos
 - **10 estilos de partículas** — chuva, neve, fogo, faíscas e mais
 - **Efeito VHS** — 4 estilos (Clássico, Rebobinar, Croma, Tracking) com ajustes de ruído, barras de tracking e aberração cromática
-- **Óptica CRT** — distorção de curvatura como nos televisores antigos, com compensação de recorte (convexo/côncavo, zoom manual)
+- **Ótica CRT** — distorção de curvatura como nos televisores antigos, com compensação de recorte (convexo/côncavo, zoom manual)
 - **Reatividade musical** — visualizador de música: tamanho do símbolo pelo espectro, brilho pelos graves, tremor de câmera nos picos
-- **Muitas configurações** — brilho, contraste, saturação, inversão, brilho, grão, linhas de varredura, glitch, ondas, paralaxe, cursor e mais
+- **Muitas configurações** — brilho, contraste, saturação, inversão, resplendor, grão, linhas de varredura, glitch, ondas, paralaxe, cursor e mais
 - **Pulo de quadros** — separado para símbolos e vídeo, para se adaptar ao seu hardware
 - **Economia de bateria** e limite de FPS
-- **Autossalvamento de configurações** — as configurações ficam vinculadas à instância do papel de parede e sobrevivem a reinicializações
+- **Salvamento automático de configurações** — as configurações ficam vinculadas à instância do papel de parede e sobrevivem a reinicializações
 
 ## Demonstração
 
@@ -58,13 +58,13 @@ Clique com o botão direito no papel de parede → **"Personalizar"** abre o pai
 | Vídeo | seleção de vídeo, velocidade, espelho, pulo de quadros |
 | Caracteres | tamanho, conjunto de caracteres, pulo de quadros de caracteres |
 | Cor | brilho, contraste, saturação, inversão, deslocamento de matiz |
-| Brilho | brilho, desfoque, brilho de bordas, vinheta, grão, linhas de varredura |
+| Resplendor | resplendor, desfoque, brilho de bordas, vinheta, grão, linhas de varredura |
 | Movimento | paralaxe, perspectiva, ondas, respiração, desfoque de movimento |
 | Som | reação de graves, espectro, tamanho do símbolo, tremor de câmera |
 | VHS | estilo, força, ruído, barras de tracking, aberração cromática |
 | CRT | curvatura (−100…+100), compensação de recorte (zoom) |
 | Partículas | estilo, quantidade, velocidade, reação ao som |
-| Sistema | autossalvamento, exportar/importar, economia de bateria, limite de FPS |
+| Sistema | salvamento automático, exportar/importar, economia de bateria, limite de FPS |
 
 ## Localização
 

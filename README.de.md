@@ -28,9 +28,9 @@
 
 ## Demo
 
-> **Dies ist nur ein kleiner Teil der Funktionalität.** Alles auf einmal zu zeigen würde lange dauern: es gibt weit mehr Einstellungen und Effekte, als in kurze Clips passen. Hier sind drei Schlüsselmomente.
+> **Dies ist nur ein kleiner Teil der Funktionalität.** Alles auf einmal zu zeigen würde lange dauern. Es gibt weit mehr Einstellungen und Effekte, als in kurze Clips passen. Hier sind drei Schlüsselmomente.
 
-**Optische Verzeichnung (konvex und konkav) — CRT-Effekt alter Fernseher:**
+**Optische Krümmungsverzeichnung (konvex und konkav) — CRT-Effekt alter Fernseher:**
 
 ![crt](demos/demo-crt.gif)
 
@@ -58,7 +58,7 @@ Rechtsklick auf das Hintergrundbild → **„Anpassen“** öffnet das Einstellu
 | Video | Videoauswahl, Geschwindigkeit, Spiegelung, Frame-Überspringen |
 | Zeichen | Größe, Zeichensatz, Zeichen-Frame-Überspringen |
 | Farbe | Helligkeit, Kontrast, Sättigung, Invertierung, Farbtonverschiebung |
-| Glühen | Glühen, Unscharfe, Kanten-Glühen, Vignette, Körnung, Scanlines |
+| Glühen | Glühen, Unschärfe, Kanten-Glühen, Vignette, Körnung, Scanlines |
 | Bewegung | Parallaxe, Perspektive, Wellen, Atmung, Bewegungsunschärfe |
 | Klang | Bassreaktion, Spektrum, Symbolgröße, Kamera-Shake |
 | VHS | Stil, Stärke, Rauschen, Tracking-Balken, chromatische Aberration |

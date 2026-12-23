@@ -1,113 +1,91 @@
 # Art Studio Wallpaper
 
-> Создайте уникальные живые обои, объединив выбранное видео с ASCII-графикой. В Art Studio Wallpaper есть встроенный визуализатор музыки, который можно применить к вашему видео и стилю ASCII.
+**English** · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Français](README.fr.md) · [한국어](README.ko.md)
+
+![version](https://img.shields.io/github/v/release/BADABAKStudio/art-studio-wallpaper) ![platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-blue) ![license](https://img.shields.io/badge/license-MIT-green)
+
+> Create unique live wallpapers by combining any video with ASCII art. Art Studio Wallpaper has a built-in music visualizer you can apply to your video and ASCII style.
 
 ![Art Studio Wallpaper preview](preview.gif)
 
-## Что это вообще такое
+**Art Studio Wallpaper** turns any video into animated ASCII art on your desktop. Pick a video, tune the style, turn on music reactivity — and get your own retro art as a wallpaper.
 
-Это живые обои для [Lively Wallpaper](https://rocksdanister.github.io/lively/), которые превращают любое видео в бегущие символы. Загрузил видео — и оно идёт по экрану не картинкой, а из букв, точек и прочих значков. Можно загрузить что угодно: ролик с телефона, запись экрана, старый клип, что найдёте.
+**Authors:** BADABAK Studio x Yuna & (Ogurchick.dev)
 
-И знаете что самое забавное? **Символы выравнивают качество.** Видео может быть мыльным, с артефактами, снятым на старый телефон — на обычном экране это было бы заметно. А тут оно разбивается на мелкие символы, и все огрехи куда-то деваются. Фактически любое видео любого качества и разрешения получается смотреть нормально — просто оно становится артом. Поэтому качайте что угодно, здесь бывает «плохого качества» не бывает.
+---
 
-## Что умеет
+## Features
 
-**Символы.** Тридцать наборов — от тонких точек до плотных блоков. Размер настраивается, и это не просто «крупнее/мелко». Мелкие символы — это почти читаемая картинка, крупные — уже стилизация, какая-то графика. Всё зависит от вкуса.
+- **30 character sets (RAMPS)** — from fine dots to dense blocks
+- **10 particle styles** — rain, snow, fire, sparks and more
+- **VHS effect** — 4 styles (Classic, Rewind, Chroma, Tracking) with noise, tracking bars and chromatic aberration settings
+- **CRT optics** — curvature distortion like old TVs, with crop compensation (convex / concave, manual zoom)
+- **Audio reactivity** — music visualizer: symbol size from the spectrum, glow from the bass, camera shake on peaks
+- **Tons of settings** — brightness, contrast, saturation, inversion, glow, grain, scanlines, glitch, waves, parallax, cursor and more
+- **Frame skipping** — separate for symbols and for video, to match your hardware
+- **Battery saver** and FPS limit
+- **Settings autosave** — settings are tied to the wallpaper instance and survive reboots
 
-**Пропуск кадров.** Отдельная настройка, которая делает анимацию рваной. Это не баг — это фишка. Ставите пропуск — и получаете эффект аниме с его «на троечку», или пиксельный стиль, или вот эту рваную, дерганую анимацию, как в старых роликах. Очень атмосферно смотрится с VHS.
+## Demo
 
-**Параллакс.** Двигаете мышь — и картинка реагирует. Слои как будто имеют глубину, центр и края ведут себя по-разному. Это то, из-за чего обои кажутся живыми, а не просто нарисованными. Настраивается глубина, скорость, даже поведение на краях. Если покрутить — можно долго подбирать под себя.
+> **This is only a small part of the functionality.** Showing everything at once would take long: there are far more settings and effects than fit in short clips. Below are three key moments.
 
-**Музыка.** Встроенный визуализатор: размер символов меняется от спектра, свечение от баса, камера трясётся на пиках. Включаете музыку — и обои начинают под неё жить.
-
-**Эффекты.** Частицы (десять стилей), зерно, глитч, виньетка, сканлайны, свечение, размытие, дыхание, волны. Плюс VHS — четыре стиля с полосами трекинга и цветовой аберрацией. Плюс CRT — искажение выпуклости, как на старых телевизорах, с ручной компенсацией, чтобы края не обрезались.
-
-**Настройки.** Их тут очень много: цвет, яркость, контраст, инверсия, сдвиг оттенка, зеркало, скорость, курсор с поднятием символов, траектория следа. Настройки можно **экспортировать и импортировать** — настроили один раз, сохранили файл, перенесли на другой компьютер или поделились с другом.
-
-**Системное.** Автосохранение настроек (не сбрасываются при перезагрузке), пропуск кадров для слабых машин, экономия батареи, лимит FPS.
-
-## Как всё это делалось
-
-Началось всё с ролика в TikTok: автор [ogurchickdev](https://github.com/ogurchickdev/ASCII-art) показывал, как превращает видео в символы. Идея запала — решил доработать до нормальных живых обоев, чтобы можно было грузить своё видео и чтобы это шло как фон рабочего стола.
-
-Путь вышел непростым, и почти все проблемы были про одно — **производительность**. Сначала всё было написано на JavaScript, и это была ошибка. На мелких символах (а их там тысячи, каждая ячейка — это вычисления) картинка еле тянула. Было около **11 FPS** — это не анимация, это диафильм. На крупных символах полегче, но всё равно тоска.
-
-Пришлось смириться и переписать тяжёлую часть на **Rust**, собрать её в **WebAssembly** и отдать рисовать видеокарте через **WebGL**. Символы больше не считались в цикле на JavaScript — они превратились в GPU-квады, и процессор перестал задыхаться. Результат: сначала 65 FPS, потом доработали до **200+**. Вот теперь это можно смотреть.
-
-Отдельная история была с экономией прорисовки — чтобы картинка не «ела» ресурсы, когда она не нужна. И с сохранением настроек: первые версии теряли всё при перезагрузке, пришлось делать нормальное автосохранение с привязкой к самим обоям.
-
-## Демонстрация
-
-> **Это лишь малая часть функционала.** Показать всё сразу — долго и трудно: настроек и эффектов гораздо больше, чем помещается в ролики. Ниже — отдельные моменты работы.
-
-**Искажение оптики (выпуклость и изогнутость) — CRT-эффект старых телевизоров:**
+**Optical distortion (convex and concave) — CRT effect of old TVs:**
 
 ![crt](demos/demo-crt.gif)
 
-**Частицы и реакция на звук — музыкальная реактивность:**
+**Particles and sound reaction — music reactivity:**
 
 ![particles](demos/demo-particles-audio.gif)
 
-**Зерно, глитч, виньетка — атмосферные эффекты:**
+**Grain, glitch, vignette — atmospheric effects:**
 
 ![effects](demos/demo-effects.gif)
 
-**Параллакс — глубина и реакция на движение мыши:**
+## Installation
 
-![parallax](demos/demo-parallax.gif)
+1. Install [Lively Wallpaper](https://rocksdanister.github.io/lively/).
+2. Download `Art-Studio-Wallpaper-v1.0.2.zip` from [Releases](../../releases).
+3. In Lively click **"+"** and drop the archive (or select the file).
+4. Done — double-click the wallpaper to apply.
 
-**Размер символов — от мелкой сетки до крупной графики:**
+## Configuration
 
-![size](demos/demo-symbol-size.gif)
+Right-click the wallpaper → **"Customize"** to open the settings panel. Main sections:
 
-**Выбор изображения или видео — загрузить можно что угодно:**
-
-![media](demos/demo-media-select.gif)
-
-## Установка
-
-1. Установите [Lively Wallpaper](https://rocksdanister.github.io/lively/).
-2. Скачайте архив `Art-Studio-Wallpaper-v1.0.1.zip` из [Releases](../../releases).
-3. В Lively нажмите **«+»** и перетащите архив (или выберите файл).
-4. Готово — двойной клик по обоям, чтобы применить.
-
-## Настройка
-
-Правой кнопкой по обоям → **«Настроить»** — откроется панель с параметрами. Основные разделы:
-
-| Раздел | Что настраивается |
+| Section | What you can configure |
 |---|---|
-| Видео | выбор видео, скорость, зеркальное отражение, пропуск кадров |
-| Символы | размер, набор символов, пропуск кадров символов |
-| Цвет | яркость, контрастность, насыщенность, инверсия, сдвиг оттенка |
-| Свечение | свечение, размытие, свечение по краям, виньетка, зернистость, скайлайны |
-| Движение | параллакс, перспектива, волны, дыхание, размытие в движении |
-| Аудио | реакция на бас, спектр, размер символов, тряска камеры |
-| VHS | стиль, сила, шум, трекинг полос, цветовая аберрация |
-| ЕЛТ | выпуклость (−100…+100), компенсация обрезки (увеличение) |
-| Частицы | стиль, количество, скорость, реакция на звук |
-| Система | автосохранение, экспорт/импорт, экономия заряда батареи, лимит FPS |
+| Video | video selection, speed, mirror, frame skip |
+| Characters | size, character set, character frame skip |
+| Color | brightness, contrast, saturation, inversion, hue shift |
+| Glow | glow, blur, edge glow, vignette, grain, scanlines |
+| Motion | parallax, perspective, waves, breathing, motion blur |
+| Audio | bass reaction, spectrum, symbol size, camera shake |
+| VHS | style, strength, noise, tracking bars, chromatic aberration |
+| CRT | curvature (−100…+100), crop compensation (zoom) |
+| Particles | style, count, speed, sound reaction |
+| System | autosave, export/import, battery saver, FPS limit |
 
-## Локализации
+## Localization
 
-Сейчас интерфейс только на русском. **Английская и другие локализации — в разработке**, они появятся в следующих версиях.
+The settings panel is translated into **46 languages**. The language switches via the Lively settings (Language).
 
-## Требования
+## Requirements
 
-- **Windows 10/11** (другие ОС не поддерживаются)
+- **Windows 10/11** (other OS are not supported)
 - Lively Wallpaper 2.x
-- Видеокарта с поддержкой WebGL (для GPU-рендера; есть запасной CPU-путь)
+- A GPU with WebGL support (for GPU rendering; there is a CPU fallback)
 
-## Обратная связь
+## Feedback
 
-Нашли ошибку или есть идея? [Заведите issue](../../issues) — опишите, что случилось, и мы посмотрим. Любая обратная связь помогает сделать проект лучше.
+Found a bug or have an idea? [Open an issue](../../issues) — describe what happened and we'll take a look. Any feedback helps make the project better.
 
-## Лицензия
+## License
 
-Смотрите файл [LICENSE](LICENSE). Авторские права © BADABAK Studio.
+See the [LICENSE](LICENSE) file. Copyright © BADABAK Studio.
 
-При модификациях кода, а также при показе проекта в социальных сетях (TikTok, YouTube, Telegram и других) **обязательно упоминайте автора**: BADABAK Studio.
+When modifying the code, as well as when showcasing the project on social networks (TikTok, YouTube, Telegram and others), **you must credit the author**: BADABAK Studio.
 
-## Благодарности
+## Credits
 
-Основано на открытом исходном коде проекта [ogurchickdev/ASCII-art](https://github.com/ogurchickdev/ASCII-art) — спасибо за отправную точку.
+Based on the open source project [ogurchickdev/ASCII-art](https://github.com/ogurchickdev/ASCII-art) — thanks for the starting point.

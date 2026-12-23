@@ -12,6 +12,13 @@
   "Arguments": "--audio --pause-event true",
   "IsAbsolutePath": false,
   "Id": null,
-  "Tags": ["ascii", "video", "art", "vhs", "crt"],
-  "Version": 1
+  "Tags": [
+    "ascii",
+    "video",
+    "art",
+    "vhs",
+    "crt"
+  ],
+  "Version": 1,
+  "Website": "https://github.com/BADABAKStudio/art-studio-wallpaper"
 }

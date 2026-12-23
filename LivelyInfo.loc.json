@@ -1,0 +1,372 @@
+{
+  "Languages": {
+    "ru-RU": {
+      "Title": {
+        "text": "Art Studio Wallpaper"
+      },
+      "Desc": {
+        "text": "Создайте уникальные живые обои, объединив выбранное видео с ASCII-графикой. В Art Studio Wallpaper есть встроенный визуализатор музыки, который можно применить к вашему видео и стилю ASCII."
+      }
+    },
+    "en-US": {
+      "Title": {
+        "text": "Art Studio Wallpaper"
+      },
+      "Desc": {
+        "text": "Create unique live wallpapers by combining any video with ASCII art. Art Studio Wallpaper has a built-in music visualizer you can apply to your video and ASCII style."
+      }
+    },
+    "zh-CN": {
+      "Title": {
+        "text": "Art Studio Wallpaper"
+      },
+      "Desc": {
+        "text": "将您选择的视频与 ASCII 图形结合，打造独特的动态壁纸。Art Studio Wallpaper 内置音乐可视化工具，可应用于您的视频和 ASCII 风格。"
+      }
+    },
+    "ja-JP": {
+      "Title": {
+        "text": "Art Studio Wallpaper"
+      },
+      "Desc": {
+        "text": "選んだ動画と ASCII グラフィックを組み合わせて、ユニークなライブ壁紙を作りましょう。Art Studio Wallpaper には、動画や ASCII スタイルに適用できる音楽ビジュアライザーが内蔵されています。"
+      }
+    },
+    "es-ES": {
+      "Title": {
+        "text": "Art Studio Wallpaper"
+      },
+      "Desc": {
+        "text": "Cree fondos de pantalla animados únicos combinando el vídeo elegido con gráficos ASCII. Art Studio Wallpaper tiene un visualizador de música integrado que puede aplicar a su vídeo y estilo ASCII."
+      }
+    },
+    "de-DE": {
+      "Title": {
+        "text": "Art Studio Wallpaper"
+      },
+      "Desc": {
+        "text": "Erstellen Sie einzigartige animierte Hintergrundbilder, indem Sie ein gewähltes Video mit ASCII-Grafik kombinieren. Art Studio Wallpaper hat einen integrierten Musik-Visualizer, den Sie auf Ihr Video und Ihren ASCII-Stil anwenden können."
+      }
+    },
+    "fr-FR": {
+      "Title": {
+        "text": "Art Studio Wallpaper"
+      },
+      "Desc": {
+        "text": "Créez des fonds d'écran animés uniques en combinant la vidéo choisie avec des graphismes ASCII. Art Studio Wallpaper dispose d'un visualiseur de musique intégré que vous pouvez appliquer à votre vidéo et à votre style ASCII."
+      }
+    },
+    "pt-BR": {
+      "Title": {
+        "text": "Art Studio Wallpaper"
+      },
+      "Desc": {
+        "text": "Crie papéis de parede animados únicos combinando o vídeo escolhido com gráficos ASCII. O Art Studio Wallpaper tem um visualizador de música integrado que você pode aplicar ao seu vídeo e estilo ASCII."
+      }
+    },
+    "it-IT": {
+      "Title": {
+        "text": "Art Studio Wallpaper"
+      },
+      "Desc": {
+        "text": "Crea sfondi animati unici combinando il video scelto con la grafica ASCII. Art Studio Wallpaper ha un visualizzatore di musica integrato che puoi applicare al tuo video e stile ASCII."
+      }
+    },
+    "ko-KR": {
+      "Title": {
+        "text": "Art Studio Wallpaper"
+      },
+      "Desc": {
+        "text": "선택한 동영상을 ASCII 그래픽과 결합하여 고유한 라이브 배경화면을 만드세요. Art Studio Wallpaper에는 동영상과 ASCII 스타일에 적용할 수 있는 음악 비주얼라이저가 내장되어 있습니다."
+      }
+    },
+    "es-MX": {
+      "Title": {
+        "text": "Art Studio Wallpaper"
+      },
+      "Desc": {
+        "text": "Crea fondos animados únicos combinando el video elegido con gráficos ASCII. Art Studio Wallpaper tiene un visualizador de música integrado que puedes aplicar a tu video y estilo ASCII."
+      }
+    },
+    "uk-UA": {
+      "Title": {
+        "text": "Art Studio Wallpaper"
+      },
+      "Desc": {
+        "text": "Створіть унікальні живі шпалери, поєднавши обране відео з ASCII-графікою. Art Studio Wallpaper має вбудований візуалізатор музики, який можна застосувати до вашого відео та стилю ASCII."
+      }
+    },
+    "pl-PL": {
+      "Title": {
+        "text": "Art Studio Wallpaper"
+      },
+      "Desc": {
+        "text": "Stwórz unikalne animowane tapety, łącząc wybrane wideo z grafiką ASCII. Art Studio Wallpaper ma wbudowany wizualizator muzyki, który możesz zastosować do swojego wideo i stylu ASCII."
+      }
+    },
+    "pt-PT": {
+      "Title": {
+        "text": "Art Studio Wallpaper"
+      },
+      "Desc": {
+        "text": "Crie papéis de parede animados únicos combinando o vídeo escolhido com gráficos ASCII. O Art Studio Wallpaper tem um visualizador de música integrado que pode aplicar ao seu vídeo e estilo ASCII."
+      }
+    },
+    "fi-FI": {
+      "Title": {
+        "text": "Art Studio Wallpaper"
+      },
+      "Desc": {
+        "text": "Luo ainutlaatuisia eläviä taustoja yhdistämällä valittu video ASCII-grafiikkaan. Art Studio Wallpaperissa on sisäänrakennettu musiikkivisualisointi, jota voit soveltaa videoosi ja ASCII-tyyliisi."
+      }
+    },
+    "hu-HU": {
+      "Title": {
+        "text": "Art Studio Wallpaper"
+      },
+      "Desc": {
+        "text": "Készítsen egyedi élő háttérképeket a kiválasztott videó és az ASCII grafika kombinálásával. Az Art Studio Wallpaper beépített zenei vizualizátorral rendelkezik, amelyet alkalmazhat videójára és ASCII stílusára."
+      }
+    },
+    "sv-SE": {
+      "Title": {
+        "text": "Art Studio Wallpaper"
+      },
+      "Desc": {
+        "text": "Skapa unika levande bakgrunder genom att kombinera en vald video med ASCII-grafik. Art Studio Wallpaper har en inbyggd musikvisualisator som du kan tillämpa på din video och ASCII-stil."
+      }
+    },
+    "nl-NL": {
+      "Title": {
+        "text": "Art Studio Wallpaper"
+      },
+      "Desc": {
+        "text": "Maak unieke live-achtergronden door een gekozen video te combineren met ASCII-graphics. Art Studio Wallpaper heeft een ingebouwde muziekvisualizer die u op uw video en ASCII-stijl kunt toepassen."
+      }
+    },
+    "ca-ES": {
+      "Title": {
+        "text": "Art Studio Wallpaper"
+      },
+      "Desc": {
+        "text": "Creeu fons animats únics combinant el vídeo triat amb gràfics ASCII. Art Studio Wallpaper té un visualitzador de música integrat que podeu aplicar al vostre vídeo i estil ASCII."
+      }
+    },
+    "tr-TR": {
+      "Title": {
+        "text": "Art Studio Wallpaper"
+      },
+      "Desc": {
+        "text": "Seçilen videoyu ASCII grafikleriyle birleştirerek benzersiz canlı duvar kağıtları oluşturun. Art Studio Wallpaper, videonuza ve ASCII stilinize uygulayabileceğiniz yerleşik bir müzik görselleştiricisine sahiptir."
+      }
+    },
+    "el-GR": {
+      "Title": {
+        "text": "Art Studio Wallpaper"
+      },
+      "Desc": {
+        "text": "Δημιουργήστε μοναδικά ζωντανά φόντα συνδυάζοντας το επιλεγμένο βίντεο με γραφικά ASCII. Το Art Studio Wallpaper έχει ενσωματωμένο οπτικοποιητή μουσικής που μπορείτε να εφαρμόσετε στο βίντεο και το στυλ ASCII σας."
+      }
+    },
+    "cs-CZ": {
+      "Title": {
+        "text": "Art Studio Wallpaper"
+      },
+      "Desc": {
+        "text": "Vytvořte jedinečné živé tapety kombinací vybraného videa s ASCII grafikou. Art Studio Wallpaper má vestavěný vizualizátor hudby, který můžete použít na své video a ASCII styl."
+      }
+    },
+    "bg-BG": {
+      "Title": {
+        "text": "Art Studio Wallpaper"
+      },
+      "Desc": {
+        "text": "Създайте уникални живи тапети, комбинирайки избраното видео с ASCII графика. Art Studio Wallpaper има вграден музикален визуализатор, който можете да приложите към вашето видео и ASCII стил."
+      }
+    },
+    "nb-NO": {
+      "Title": {
+        "text": "Art Studio Wallpaper"
+      },
+      "Desc": {
+        "text": "Lag unike levende bakgrunner ved å kombinere en valgt video med ASCII-grafikk. Art Studio Wallpaper har en innebygd musikkvisualisator som du kan bruke på videoen din og ASCII-stilen."
+      }
+    },
+    "lt-LT": {
+      "Title": {
+        "text": "Art Studio Wallpaper"
+      },
+      "Desc": {
+        "text": "Sukurkite unikalius gyvus fonus sujungdami pasirinktą vaizdo įrašą su ASCII grafika. Art Studio Wallpaper turi įmontuotą muzikos vizualizatorių, kurį galite pritaikyti savo vaizdo įrašui ir ASCII stiliui."
+      }
+    },
+    "da-DK": {
+      "Title": {
+        "text": "Art Studio Wallpaper"
+      },
+      "Desc": {
+        "text": "Opret unikke levende baggrunde ved at kombinere en valgt video med ASCII-grafik. Art Studio Wallpaper har en indbygget musikvisualisator, som du kan anvende på din video og ASCII-stil."
+      }
+    },
+    "be-BY": {
+      "Title": {
+        "text": "Art Studio Wallpaper"
+      },
+      "Desc": {
+        "text": "Стварыце унікальныя жывыя шпалеры, спалучыўшы выбранае відэа з ASCII-графікай. Art Studio Wallpaper мае ўбудаваны візуалізатар музыкі, які можна прымяніць да вашага відэа і стылю ASCII."
+      }
+    },
+    "sk-SK": {
+      "Title": {
+        "text": "Art Studio Wallpaper"
+      },
+      "Desc": {
+        "text": "Vytvorte jedinečné živé tapety kombináciou vybraného videa s ASCII grafikou. Art Studio Wallpaper má zabudovaný vizualizátor hudby, ktorý môžete použiť na svoje video a ASCII štýl."
+      }
+    },
+    "ro-RO": {
+      "Title": {
+        "text": "Art Studio Wallpaper"
+      },
+      "Desc": {
+        "text": "Creați fundaluri animate unice combinând videoclipul ales cu grafică ASCII. Art Studio Wallpaper are un vizualizator de muzică integrat pe care îl puteți aplica videoclipului și stilului ASCII."
+      }
+    },
+    "gl-ES": {
+      "Title": {
+        "text": "Art Studio Wallpaper"
+      },
+      "Desc": {
+        "text": "Crea fondos animados únicos combinando o vídeo elixido con gráficos ASCII. Art Studio Wallpaper ten un visualizador de música integrado que podes aplicar ao teu vídeo e estilo ASCII."
+      }
+    },
+    "sr-Latn": {
+      "Title": {
+        "text": "Art Studio Wallpaper"
+      },
+      "Desc": {
+        "text": "Kreirajte jedinstvene žive pozadine kombinujući izabrani video sa ASCII grafikom. Art Studio Wallpaper ima ugrađeni vizualizator muzike koji možete primeniti na svoj video i ASCII stil."
+      }
+    },
+    "sr-Cyrl": {
+      "Title": {
+        "text": "Art Studio Wallpaper"
+      },
+      "Desc": {
+        "text": "Креирајте јединствене живе позадине комбинујући изабрани видео са ASCII графиком. Art Studio Wallpaper има уграђени визуализатор музике који можете применити на свој видео и ASCII стил."
+      }
+    },
+    "af-ZA": {
+      "Title": {
+        "text": "Art Studio Wallpaper"
+      },
+      "Desc": {
+        "text": "Skep unieke lewendige agtergronde deur 'n gekose video met ASCII-grafika te kombineer. Art Studio Wallpaper het 'n ingeboude musiekvisualiseerder wat jy op jou video en ASCII-styl kan toepas."
+      }
+    },
+    "ga-IE": {
+      "Title": {
+        "text": "Art Studio Wallpaper"
+      },
+      "Desc": {
+        "text": "Create unique live wallpapers by combining any video with ASCII art. Art Studio Wallpaper has a built-in music visualizer you can apply to your video and ASCII style."
+      }
+    },
+    "az-AZ": {
+      "Title": {
+        "text": "Art Studio Wallpaper"
+      },
+      "Desc": {
+        "text": "Seçilmiş videonu ASCII qrafikası ilə birləşdirərək unikal canlı divar kağızları yaradın. Art Studio Wallpaper-da videonuza və ASCII üslubunuza tətbiq edə biləcəyiniz daxili musiqi vizualizatoru var."
+      }
+    },
+    "kk-KZ": {
+      "Title": {
+        "text": "Art Studio Wallpaper"
+      },
+      "Desc": {
+        "text": "Таңдалған бейнені ASCII графикасымен біріктіріп, бірегей тірі тұсқағаздар жасаңыз. Art Studio Wallpaper-да бейнеңізге және ASCII стиліңізге қолдана алатын ішкі музыка визуализаторы бар."
+      }
+    },
+    "am-ET": {
+      "Title": {
+        "text": "Art Studio Wallpaper"
+      },
+      "Desc": {
+        "text": "የተመረጠን ቪዲዮ ከ ASCII ስዕሎች ጋር በመዋሃድ ልዩ የቀስታ ገበታዎችን ይፍጠሩ። Art Studio Wallpaper ላይ ወደ ቪዲዮዎ እና ASCII ዘዴዎ ሊተገበር የሚችል የተገነባ የሙዚቃ ቪዙዋላይዘር አለ።"
+      }
+    },
+    "zh-TW": {
+      "Title": {
+        "text": "Art Studio Wallpaper"
+      },
+      "Desc": {
+        "text": "Create unique live wallpapers by combining any video with ASCII art. Art Studio Wallpaper has a built-in music visualizer you can apply to your video and ASCII style."
+      }
+    },
+    "ar-SA": {
+      "Title": {
+        "text": "Art Studio Wallpaper"
+      },
+      "Desc": {
+        "text": "أنشئ خلفيات متحركة فريدة بدمج الفيديو المختار مع رسومات ASCII. يحتوي Art Studio Wallpaper على مصور موسيقى مدمج يمكنك تطبيقه على الفيديو ونمط ASCII الخاص بك."
+      }
+    },
+    "fa-IR": {
+      "Title": {
+        "text": "Art Studio Wallpaper"
+      },
+      "Desc": {
+        "text": "با ترکیب ویدیوی انتخابی و گرافیک ASCII، والپیپرهای زنده منحصربه‌فرد بسازید. Art Studio Wallpaper دارای موزیک ویژوالایزر داخلی است که می‌توانید آن را روی ویدیو و سبک ASCII خود اعمال کنید."
+      }
+    },
+    "he-IL": {
+      "Title": {
+        "text": "Art Studio Wallpaper"
+      },
+      "Desc": {
+        "text": "צור רקעים חיים ייחודיים על ידי שילוב הווידאו הנבחר עם גרפיקה של ASCII. ל-Art Studio Wallpaper יש ממחיז מוזיקה מובנה שניתן להחיל על הווידאו וסגנון ה-ASCII שלך."
+      }
+    },
+    "fil-PH": {
+      "Title": {
+        "text": "Art Studio Wallpaper"
+      },
+      "Desc": {
+        "text": "Gumawa ng natatanging live wallpaper sa pamamagitan ng pagsasama ng napiling video at ASCII graphics. May built-in na music visualizer ang Art Studio Wallpaper na maaari mong ilapat sa iyong video at ASCII style."
+      }
+    },
+    "id-ID": {
+      "Title": {
+        "text": "Art Studio Wallpaper"
+      },
+      "Desc": {
+        "text": "Buat wallpaper hidup unik dengan menggabungkan video pilihan dengan grafis ASCII. Art Studio Wallpaper memiliki visualizer musik bawaan yang dapat Anda terapkan ke video dan gaya ASCII Anda."
+      }
+    },
+    "ms-MY": {
+      "Title": {
+        "text": "Art Studio Wallpaper"
+      },
+      "Desc": {
+        "text": "Cipta kertas dinding hidup unik dengan menggabungkan video pilihan dengan grafik ASCII. Art Studio Wallpaper mempunyai visualizer muzik terbina dalam yang boleh anda gunakan pada video dan gaya ASCII anda."
+      }
+    },
+    "vi-VN": {
+      "Title": {
+        "text": "Art Studio Wallpaper"
+      },
+      "Desc": {
+        "text": "Tạo hình nền động độc đáo bằng cách kết hợp video đã chọn với đồ họa ASCII. Art Studio Wallpaper có trình trực quan hóa âm nhạc tích hợp mà bạn có thể áp dụng cho video và phong cách ASCII của mình."
+      }
+    },
+    "hi-IN": {
+      "Title": {
+        "text": "Art Studio Wallpaper"
+      },
+      "Desc": {
+        "text": "चयनित वीडियो को ASCII ग्राफ़िक्स के साथ जोड़कर अद्वितीय लाइव वॉलपेपर बनाएं। Art Studio Wallpaper में एक अंतर्निहित संगीत विज़ुअलाइज़र है जिसे आप अपने वीडियो और ASCII शैली पर लागू कर सकते हैं।"
+      }
+    }
+  }
+}
